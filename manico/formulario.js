@@ -100,11 +100,7 @@
     if (atual > 0) { mostrarPainel(atual - 1, true); }
   });
 
-  avancar.addEventListener('click', function () {
-    if (atual < paineis.length - 1) {
-      mostrarPainel(atual + 1, true);
-      return;
-    }
+  function finalizar() {
     var dados = respostas();
     if (!Object.keys(dados).length) { concluir(); return; }
     dados.access_key = CHAVE;
@@ -113,14 +109,23 @@
     dados.nome = contato.nome;
     dados.whatsapp = contato.whatsapp;
     avancar.disabled = true;
+    pular.disabled = true;
     avisar(passo2, 'Enviando...');
     enviar(dados)
       .then(concluir)
       .catch(function () {
         avisar(passo2, 'Não foi possível enviar as respostas agora. Seu contato já chegou; a gente te chama no WhatsApp.', 'erro');
       })
-      .finally(function () { avancar.disabled = false; });
+      .finally(function () { avancar.disabled = false; pular.disabled = false; });
+  }
+
+  avancar.addEventListener('click', function () {
+    if (atual < paineis.length - 1) {
+      mostrarPainel(atual + 1, true);
+      return;
+    }
+    finalizar();
   });
 
-  pular.addEventListener('click', concluir);
+  pular.addEventListener('click', finalizar);
 })();
