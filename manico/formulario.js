@@ -243,7 +243,6 @@
     mostrarPainel(0, true);
     trazerCartao();
   });
-  document.getElementById('agora-nao').addEventListener('click', concluir);
 
   passo2.addEventListener('change', function () { if (contato) { salvarEstado({ respostas: marcadas() }); } });
   passo2.addEventListener('input', function () { if (contato) { salvarEstado({ respostas: marcadas() }); } });
