@@ -18,11 +18,14 @@
   var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   raiz.innerHTML =
-    '<div class="celular">' +
+    '<div class="celular"><div class="tela">' +
+    '<div class="status" aria-hidden="true"><span>9:41</span><span class="ilha"></span><span class="icones"><i></i><i></i><i></i><b></b></span></div>' +
     '<div class="celular-topo"><span class="avatar" aria-hidden="true">J</span><div><strong>Júlia</strong><span>online</span></div>' +
     (reduzido ? '' : '<button type="button" class="pausar" aria-pressed="false">Pausar</button>') + '</div>' +
     '<div class="mensagens"></div>' +
-    '</div>';
+    '<div class="digitar" aria-hidden="true"><span>Mensagem</span><i></i></div>' +
+    '<span class="indicador" aria-hidden="true"></span>' +
+    '</div></div>';
   var mensagens = raiz.querySelector('.mensagens');
 
   var visivel = false;

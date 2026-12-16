@@ -19,9 +19,9 @@ body {
   margin: 0;
   background: var(--fundo);
   color: var(--texto);
-  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
 }
 
 a { color: var(--vinho); }
@@ -63,7 +63,7 @@ h1 { font-size: 34px; margin: 16px 0 12px; }
 h2 { font-size: 23px; margin: 36px 0 8px; }
 h3 { font-size: 19px; margin: 24px 0 6px; }
 
-.destaque { font-size: 20px; color: var(--texto-suave); margin: 0 0 24px; }
+.destaque { font-size: 18px; color: var(--texto-suave); margin: 0 0 24px; }
 
 .cartoes {
   display: grid;
@@ -230,7 +230,6 @@ main > section > h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 18px; }
 @keyframes surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes pulsar { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .msg, .dia, .digitando i { animation: none; } }
-@media (max-width: 600px) { .mensagens { height: 380px; } }
 
 .carrossel[hidden] { display: none; }
 .carrossel h3 { font-size: 22px; margin: 0 0 4px; }
@@ -345,19 +344,18 @@ main > section > h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 18px; }
 .intro-acoes .botao { width: min(100%, 360px); justify-content: center; min-height: 56px; font-size: 18px; }
 .etapas[hidden], .intro[hidden], #testar > h2[hidden] { display: none; }
 .pergunta legend { font-family: "Outfit", system-ui, sans-serif; font-size: 22px; line-height: 1.25; margin: 0 0 14px; }
-.pergunta legend span { display: block; font-family: "Nunito", system-ui, sans-serif; font-size: 15px; font-weight: 400; margin-top: 4px; }
+.pergunta legend span { display: block; font-family: "Manrope", system-ui, sans-serif; font-size: 15px; font-weight: 400; margin-top: 4px; }
 .carrossel .campo label { font-family: "Outfit", system-ui, sans-serif; font-size: 22px; line-height: 1.25; }
-.carrossel .campo label span { display: block; font-family: "Nunito", system-ui, sans-serif; font-size: 15px; }
+.carrossel .campo label span { display: block; font-family: "Manrope", system-ui, sans-serif; font-size: 15px; }
 .carrossel .recomecar { display: block; margin: 18px auto 0; font-size: 14px; color: var(--texto-suave); font-weight: 400; }
 
 .heroi-lado { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.heroi-lado .gancho { width: min(100%, 340px); margin: 6px 0 0; justify-content: center; }
-.heroi-lado .acoes { width: min(100%, 340px); margin: 0; }
+.heroi-lado .gancho { width: min(100%, 300px); margin: 6px 0 0; justify-content: center; }
+.heroi-lado .acoes { width: min(100%, 300px); margin: 0; }
 .heroi-lado .acoes .botao { width: 100%; justify-content: center; min-height: 56px; font-size: 18px; }
 @media (min-width: 860px) {
   .heroi { padding-top: 0; }
   .heroi-lado { gap: 10px; }
-  .mensagens { height: 360px; }
   .celular-topo { padding: 10px 16px; }
   .heroi-lado .gancho { margin-top: 2px; padding: 8px 12px; gap: 8px; font-size: 14px; white-space: nowrap; }
   .heroi-lado .acoes .botao { min-height: 52px; }
@@ -377,3 +375,29 @@ main > section > h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 18px; }
 #duvidas summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--vinho); border-bottom: 2px solid var(--vinho); transform: rotate(45deg); margin: -4px 4px 0 0; transition: transform .2s; }
 #duvidas details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
 @media (prefers-reduced-motion: reduce) { #duvidas summary::after { transition: none; } }
+
+/* aparelho com proporção de celular atual (cerca de 2:1) */
+.celular { width: min(100%, 300px); padding: 9px; border-radius: 48px; background: #1B1B1D; box-shadow: 0 0 0 2px #3A3A3E inset, 0 28px 56px rgba(94, 18, 50, .25); }
+.tela { position: relative; display: flex; flex-direction: column; border-radius: 40px; overflow: hidden; background: #EFEAE2; }
+.status { display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 24px 0 30px; background: #008069; color: #FFFFFF; font-size: 12px; font-weight: 700; }
+.status .ilha { width: 82px; height: 22px; border-radius: 999px; background: #000000; }
+.status .icones { display: flex; align-items: flex-end; gap: 2px; }
+.status .icones i { width: 3px; background: #FFFFFF; border-radius: 1px; }
+.status .icones i:nth-child(1) { height: 5px; } .status .icones i:nth-child(2) { height: 7px; } .status .icones i:nth-child(3) { height: 9px; }
+.status .icones b { width: 18px; height: 9px; margin-left: 5px; border: 1.5px solid #FFFFFF; border-radius: 3px; box-shadow: inset -5px 0 0 0 #008069, inset 0 0 0 1.5px #008069; background: #FFFFFF; }
+.celular-topo { border-radius: 0; padding: 6px 12px 8px; }
+.mensagens { height: 448px; border-radius: 0; }
+.digitar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 22px; background: #EFEAE2; }
+.digitar span { flex: 1; padding: 9px 14px; border-radius: 999px; background: #FFFFFF; color: #8696A0; font-size: 14px; }
+.digitar i { width: 36px; height: 36px; border-radius: 50%; background: #00A884; flex: none; }
+.indicador { position: absolute; left: 50%; bottom: 7px; width: 110px; height: 4px; margin-left: -55px; border-radius: 999px; background: #1B1B1D; opacity: .8; }
+.mensagens.completa { height: auto; }
+
+/* tipografia mais leve: Manrope no texto, Outfit nos títulos */
+h1, h2, h3 { letter-spacing: -0.02em; }
+.heroi h1 { font-size: clamp(32px, 5vw, 48px); }
+main > section > h2 { font-size: clamp(24px, 3.6vw, 30px); }
+.botao, .flutuante { font-size: 16px; }
+.heroi-lado .acoes .botao { font-size: 17px; }
+#dor .dores li, .coluna li, .passos p, .cartao p, #duvidas details p { font-size: 15.5px; }
+@media (max-width: 600px) { .heroi .destaque { font-size: 17px; } }
