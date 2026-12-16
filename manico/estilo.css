@@ -226,8 +226,6 @@ main > section > h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 18px; }
 .digitando i { width: 7px; height: 7px; border-radius: 50%; background: var(--vinho); opacity: .35; animation: pulsar 1s infinite; }
 .digitando i:nth-child(2) { animation-delay: .15s; }
 .digitando i:nth-child(3) { animation-delay: .3s; }
-.ver-de-novo { align-self: center; margin: 10px 0 2px; min-height: 44px; padding: 8px 20px; border: 0; border-radius: 999px; background: #FFFFFF; color: var(--vinho); font: inherit; font-weight: 700; box-shadow: 0 4px 12px rgba(42, 26, 32, .18); cursor: pointer; }
-.ver-de-novo[hidden] { display: inline-block; visibility: hidden; }
 .mensagens.completa { height: auto; }
 @keyframes surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes pulsar { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
@@ -297,8 +295,6 @@ main > section > h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 18px; }
 .msg .lido { color: #53BDEB; letter-spacing: -2px; }
 .dia { background: #FFFFFF; color: #54656F; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); }
 .digitando i { background: #8696A0; }
-.ver-de-novo { align-self: auto; width: min(100%, 340px); margin: 0; background: #FFFFFF; color: var(--vinho); border: 2px solid var(--vinho); box-shadow: none; }
-.ver-de-novo:hover { background: #FBE9E4; }
 
 #dor .dores { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px; max-width: 760px; }
 #dor .dores li { background: #FFFFFF; border-radius: 14px; padding: 14px 18px 14px 52px; margin: 0; position: relative; box-shadow: var(--sombra); }
@@ -343,3 +339,16 @@ main > section > h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 18px; }
 .carrossel .campo label { font-family: "Outfit", system-ui, sans-serif; font-size: 22px; line-height: 1.25; }
 .carrossel .campo label span { display: block; font-family: "Nunito", system-ui, sans-serif; font-size: 15px; }
 .carrossel .recomecar { display: block; margin: 18px auto 0; font-size: 14px; color: var(--texto-suave); font-weight: 400; }
+
+.heroi-lado { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.heroi-lado .gancho { width: min(100%, 340px); margin: 6px 0 0; justify-content: center; }
+.heroi-lado .acoes { width: min(100%, 340px); margin: 0; }
+.heroi-lado .acoes .botao { width: 100%; justify-content: center; min-height: 56px; font-size: 18px; }
+@media (min-width: 860px) {
+  .heroi { padding-top: 0; }
+  .heroi-lado { gap: 10px; }
+  .mensagens { height: 320px; }
+  .celular-topo { padding: 10px 16px; }
+  .heroi-lado .gancho { margin-top: 2px; padding: 8px 12px; gap: 8px; font-size: 14px; white-space: nowrap; }
+  .heroi-lado .acoes .botao { min-height: 52px; }
+}

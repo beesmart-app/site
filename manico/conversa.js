@@ -11,6 +11,7 @@
   ];
   var DIGITANDO_MS = 900;
   var INTERVALO_MS = 1200;
+  var REINICIO_MS = 6000;
 
   var raiz = document.getElementById('conversa');
   if (!raiz) { return; }
@@ -20,10 +21,8 @@
     '<div class="celular">' +
     '<div class="celular-topo"><span class="avatar" aria-hidden="true">J</span><div><strong>Júlia</strong><span>online</span></div></div>' +
     '<div class="mensagens"></div>' +
-    '</div>' +
-    '<button type="button" class="ver-de-novo" id="ver-de-novo" hidden>Ver a conversa de novo</button>';
+    '</div>';
   var mensagens = raiz.querySelector('.mensagens');
-  var verDeNovo = raiz.querySelector('#ver-de-novo');
 
   var visivel = false;
   var aoFicarVisivel = [];
@@ -75,7 +74,6 @@
   async function tocar() {
     var minha = ++execucao;
     mensagens.textContent = '';
-    verDeNovo.hidden = true;
     for (var i = 0; i < ROTEIRO.length; i++) {
       await quandoVisivel();
       if (minha !== execucao) { return; }
@@ -93,7 +91,9 @@
       adicionar(ROTEIRO[i]);
       await esperar(INTERVALO_MS);
     }
-    if (minha === execucao) { verDeNovo.hidden = false; }
+    await esperar(REINICIO_MS);
+    await quandoVisivel();
+    if (minha === execucao) { tocar(); }
   }
 
   function mostrarTudo() {
@@ -101,11 +101,6 @@
     mensagens.classList.add('completa');
     ROTEIRO.forEach(function (item) { mensagens.append(criar(item)); });
   }
-
-  verDeNovo.addEventListener('click', function () {
-    if (window.medir) { window.medir('ver_conversa_de_novo', {}); }
-    tocar();
-  });
 
   if (reduzido) {
     mostrarTudo();
