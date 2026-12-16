@@ -10,6 +10,8 @@
 <meta property="og:image" content="https://beesmart.app/img/beesmart-banner.jpg">
 <meta property="og:url" content="https://beesmart.app/">
 <meta name="theme-color" content="#683AB7">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,100;1,300&amp;display=swap">
 <style>
@@ -17,7 +19,8 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fundo); color: var(--tinta); font: 17px/1.6 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; }
 a { color: var(--roxo); }
-.marca { font-size: 30px; line-height: 1; letter-spacing: -0.5px; text-decoration: none; white-space: nowrap; }
+.marca { display: inline-flex; align-items: center; gap: 10px; font-size: 30px; line-height: 1; letter-spacing: -0.5px; text-decoration: none; white-space: nowrap; }
+.marca img { width: 64px; height: 64px; }
 .marca b { color: var(--amarelo); font-weight: 700; }
 .marca i { color: #FFFFFF; font-weight: 100; }
 .topo { background: var(--roxo); color: #FFFFFF; border-bottom: 8px solid var(--amarelo); }
@@ -36,13 +39,14 @@ h2 { font-size: 24px; font-weight: 500; margin: 48px 0 14px; }
 .produto span { color: var(--suave); }
 footer { background: var(--roxo-escuro); color: #E3DAF4; margin-top: 64px; padding: 28px 0 40px; font-size: 15px; }
 footer a { color: var(--amarelo); }
-footer .marca { font-size: 24px; display: inline-block; margin-bottom: 12px; }
+footer .marca { font-size: 24px; margin-bottom: 12px; }
+footer .marca img { width: 48px; height: 48px; }
 </style>
 </head>
 <body>
 <header class="topo">
 <div>
-<nav aria-label="BeeSmart"><a class="marca" href="./" aria-label="BeeSmart, início"><b>bee</b><i>smart</i></a></nav>
+<nav aria-label="BeeSmart"><a class="marca" href="./" aria-label="BeeSmart, início"><img src="img/abelha.png" alt=""><span><b>bee</b><i>smart</i></span></a></nav>
 <h1>Software sob medida e <strong>produtos simples</strong> para quem trabalha.</h1>
 <p>A BeeSmart desenvolve e mantém sistemas para empresas e cria produtos próprios que resolvem tarefas do dia a dia, do jeito mais direto possível.</p>
 </div>
@@ -67,7 +71,7 @@ footer .marca { font-size: 24px; display: inline-block; margin-bottom: 12px; }
 </main>
 <footer>
 <div>
-<span class="marca"><b>bee</b><i>smart</i></span>
+<span class="marca"><img src="img/abelha.png" alt=""><span><b>bee</b><i>smart</i></span></span>
 <p>BEESMART SOFTWARE E CONSULTORIA LTDA · CNPJ 53.387.672/0001-68<br>Av. Paulista, 1471, Conj. 1110, Bela Vista, São Paulo/SP, CEP 01311-927</p>
 <p><a href="manico/privacidade.html">Política de privacidade da Manicô</a> · <a href="manico/termos.html">Termos de uso da Manicô</a></p>
 </div>

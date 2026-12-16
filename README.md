@@ -5,6 +5,7 @@ Site institucional da BeeSmart, publicado pelo GitHub Pages em https://beesmart.
 - `/`: página da BeeSmart.
 - `/manico/`: Manicô (página, política de privacidade e termos de uso).
 - `img/beesmart-banner.jpg`: banner do Facebook, usado como imagem de compartilhamento.
+- `img/abelha.png`: abelha do logo com fundo transparente (topo e rodapé); `favicon.png`, `img/apple-touch-icon.png` e `img/icone-512.png`: logo com fundo roxo.
 
 Identidade (do Facebook da BeeSmart): roxo `#683AB7`, amarelo `#FFD920`, branco; Roboto, "bee" em negrito amarelo e "smart" fino itálico branco.
 
