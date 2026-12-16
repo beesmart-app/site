@@ -139,6 +139,15 @@
 
   pular.addEventListener('click', finalizar);
 
+  var AVANCO_AUTOMATICO_MS = 350;
+  passo2.addEventListener('click', function (evento) {
+    var opcao = evento.target;
+    if (!opcao.matches || !opcao.matches('input[type="radio"]') || evento.detail === 0) { return; }
+    var indice = paineis.indexOf(opcao.closest('.painel'));
+    if (indice !== atual || atual >= paineis.length - 1) { return; }
+    setTimeout(function () { if (atual === indice) { mostrarPainel(indice + 1, true); } }, AVANCO_AUTOMATICO_MS);
+  });
+
   var chamadaTopo = document.querySelector('#topo-manico a.botao');
   if (chamadaTopo) {
     chamadaTopo.addEventListener('click', function () { if (window.medir) { window.medir('cta_clique', { local: 'topo' }); } });

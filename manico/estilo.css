@@ -234,7 +234,7 @@ main > section > h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 18px; }
 .carrossel h3 { font-size: 22px; margin: 0 0 4px; }
 .carrossel h3:focus { outline: none; }
 .carrossel .chamada { color: var(--texto-suave); margin: 0 0 18px; }
-.painel { display: grid; gap: 18px; min-height: 260px; align-content: start; }
+.painel { display: grid; gap: 18px; align-content: start; }
 .painel[hidden] { display: none; }
 .pergunta { border: 0; padding: 0; margin: 0; }
 .pergunta legend { font-weight: 700; font-size: 17px; padding: 0; margin: 0 0 8px; color: var(--texto); }
@@ -321,3 +321,10 @@ main > section > h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 18px; }
 .cabecalho .topo { margin: 0; padding: 16px 0; max-width: none; }
 .marca-beesmart { margin: 0; font-size: 14px; color: var(--texto-suave); text-align: right; }
 .marca-beesmart a { font-weight: 700; }
+@media (max-width: 600px) { .carrossel .chamada { display: none; } .pontos { gap: 6px; } .pontos span { width: 7px; height: 7px; } .pontos span[aria-current="step"] { width: 18px; } }
+@media (max-width: 480px) {
+  .navegacao { grid-template-columns: 1fr 1fr; grid-template-areas: "pontos pontos" "voltar avancar"; row-gap: 14px; }
+  .navegacao .pontos { grid-area: pontos; justify-self: center; }
+  .navegacao #voltar { grid-area: voltar; }
+  .navegacao #avancar { grid-area: avancar; }
+}
