@@ -8,4 +8,4 @@
 .aviso-cookies button[data-escolha="aceito"] { background: var(--cor-cookies, #683AB7); color: #FFFFFF; }
 .aviso-cookies button:focus-visible { outline: 3px solid var(--cor-cookies, #683AB7); outline-offset: 3px; }
 .link-cookies { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; min-height: 44px; }
-.com-aviso-cookies .balao, .com-aviso-cookies .flutuante { display: none; }
+.com-aviso-cookies .balao, .com-aviso-cookies .barra-acao { display: none; }

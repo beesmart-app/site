@@ -1,17 +1,21 @@
 (function () {
+  var barra = document.getElementById('barra-acao');
   var botao = document.getElementById('flutuante');
-  var topo = document.getElementById('topo-manico');
+  var chamadaTopo = document.querySelector('#topo-manico a.botao');
   var formulario = document.getElementById('testar');
-  if (!botao || !topo || !formulario) { return; }
+  if (!barra || !botao || !chamadaTopo || !formulario) { return; }
 
-  function naTela(el) {
+  function naTela(el, fracao) {
     var caixa = el.getBoundingClientRect();
     var altura = window.innerHeight || document.documentElement.clientHeight;
-    return caixa.bottom > 0 && caixa.top < altura;
+    var aparente = Math.min(caixa.bottom, altura) - Math.max(caixa.top, 0);
+    return aparente > 0 && aparente >= caixa.height * (fracao || 0);
   }
 
   function atualizar() {
-    botao.classList.toggle('visivel', !naTela(topo) && !naTela(formulario));
+    var visivel = !naTela(chamadaTopo, 0.5) && !naTela(formulario);
+    barra.classList.toggle('visivel', visivel);
+    document.body.classList.toggle('com-barra-acao', visivel);
   }
 
   botao.addEventListener('click', function (evento) {
@@ -27,5 +31,6 @@
 
   window.addEventListener('scroll', atualizar, { passive: true });
   window.addEventListener('resize', atualizar);
+  window.addEventListener('load', atualizar);
   atualizar();
 })();

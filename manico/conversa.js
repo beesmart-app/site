@@ -19,12 +19,15 @@
 
   raiz.innerHTML =
     '<div class="celular">' +
-    '<div class="celular-topo"><span class="avatar" aria-hidden="true">J</span><div><strong>Júlia</strong><span>online</span></div></div>' +
+    '<div class="celular-topo"><span class="avatar" aria-hidden="true">J</span><div><strong>Júlia</strong><span>online</span></div>' +
+    (reduzido ? '' : '<button type="button" class="pausar" aria-pressed="false">Pausar</button>') + '</div>' +
     '<div class="mensagens"></div>' +
     '</div>';
   var mensagens = raiz.querySelector('.mensagens');
 
   var visivel = false;
+  var pausado = false;
+  var botaoPausar = raiz.querySelector('button.pausar');
   var aoFicarVisivel = [];
   var execucao = 0;
   var comecou = false;
@@ -67,7 +70,7 @@
   function esperar(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
 
   function quandoVisivel() {
-    if (visivel) { return Promise.resolve(); }
+    if (visivel && !pausado) { return Promise.resolve(); }
     return new Promise(function (ok) { aoFicarVisivel.push(ok); });
   }
 
@@ -112,11 +115,18 @@
     var altura = window.innerHeight || document.documentElement.clientHeight;
     var aparente = Math.min(caixa.bottom, altura) - Math.max(caixa.top, 0);
     visivel = caixa.height > 0 && aparente >= caixa.height * 0.4;
-    if (visivel) {
+    if (visivel && !pausado) {
       if (!comecou) { comecou = true; tocar(); }
       aoFicarVisivel.splice(0).forEach(function (ok) { ok(); });
     }
   }
+
+  botaoPausar.addEventListener('click', function () {
+    pausado = !pausado;
+    botaoPausar.textContent = pausado ? 'Continuar' : 'Pausar';
+    botaoPausar.setAttribute('aria-pressed', String(pausado));
+    atualizarVisibilidade();
+  });
 
   window.addEventListener('scroll', atualizarVisibilidade, { passive: true });
   window.addEventListener('resize', atualizarVisibilidade);
