@@ -5,6 +5,7 @@
   if (!passo1 || !passo2 || !pronto) { return; }
 
   var ENDERECO = passo1.action;
+  var TEMPO_LIMITE_MS = 15000;
   var CHAVE = passo1.access_key.value;
   var paineis = Array.from(passo2.querySelectorAll('.painel'));
   var pontos = Array.from(passo2.querySelectorAll('.pontos span'));
@@ -24,6 +25,7 @@
   function enviar(dados) {
     return fetch(ENDERECO, {
       method: 'POST',
+      signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(TEMPO_LIMITE_MS) : undefined,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(dados)
     })
@@ -33,7 +35,7 @@
 
   function primeiroNome(nome) { return (nome || '').trim().split(/\s+/)[0]; }
 
-  function mostrarPainel(indice) {
+  function mostrarPainel(indice, focar) {
     var anterior = atual;
     atual = indice;
     paineis.forEach(function (painel, i) {
@@ -48,6 +50,7 @@
     });
     voltar.hidden = indice === 0;
     avancar.textContent = indice === paineis.length - 1 ? 'Enviar' : 'Avançar';
+    if (focar) { paineis[indice].querySelector('.so-leitor').focus(); }
   }
 
   function concluir() {
@@ -95,12 +98,12 @@
   });
 
   voltar.addEventListener('click', function () {
-    if (atual > 0) { mostrarPainel(atual - 1); }
+    if (atual > 0) { mostrarPainel(atual - 1, true); }
   });
 
   avancar.addEventListener('click', function () {
     if (atual < paineis.length - 1) {
-      mostrarPainel(atual + 1);
+      mostrarPainel(atual + 1, true);
       return;
     }
     var dados = respostas();

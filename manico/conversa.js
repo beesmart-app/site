@@ -91,7 +91,8 @@
 
   function mostrarTudo() {
     mensagens.textContent = '';
-    ROTEIRO.forEach(adicionar);
+    mensagens.classList.add('completa');
+    ROTEIRO.forEach(function (item) { mensagens.append(criar(item)); });
   }
 
   verDeNovo.addEventListener('click', function () { tocar(); });
