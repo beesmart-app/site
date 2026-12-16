@@ -273,11 +273,11 @@ main > section > h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 18px; }
 .gancho { display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; color: var(--vinho-escuro); border: 2px solid var(--nude); border-radius: 14px; padding: 10px 16px; margin: 0 0 18px; font-size: 16px; }
 .gancho::before { content: "✓"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--vinho); color: #FFFFFF; font-size: 14px; font-weight: 700; flex: none; }
 .gancho strong { color: var(--vinho); }
-.interesse .gancho { background: #FBEDE8; border-color: #FBEDE8; margin: 0 0 14px; }
 .interesse > p.chamada { margin: 0 0 24px; }
 .interesse > p.alternativa { margin: 28px 0 0; padding-top: 20px; }
 .formulario { gap: 18px 16px; }
-.formulario .envio { margin-top: 4px; }
+.formulario .gancho { justify-self: start; margin: 4px 0 0; }
+.formulario .envio { margin-top: 0; }
 
 /* conversa no estilo do WhatsApp */
 .heroi-conversa { flex-direction: column; align-items: center; gap: 14px; }
