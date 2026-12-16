@@ -1,9 +1,9 @@
 (function () {
   var ROTEIRO = [
     { tipo: 'cliente', hora: '09:12', texto: 'Oi! Tem horário pra pé e mão no sábado?' },
-    { tipo: 'manico', hora: '09:12', texto: 'Oi, Júlia! No sábado tenho 10h, 14h e 16h30. Qual fica melhor pra você?' },
+    { tipo: 'manico', hora: '09:12', texto: 'Oi, Júlia! Aqui é a Manicô, assistente da Paula 💅 No sábado tenho 10h, 14h e 16h30. Qual fica melhor pra você?' },
     { tipo: 'cliente', hora: '09:13', texto: '14h!' },
-    { tipo: 'manico', hora: '09:13', texto: 'Prontinho: pé e mão, sábado às 14h, R$ 70. Te lembro na sexta 💅' },
+    { tipo: 'manico', hora: '09:13', texto: 'Prontinho: pé e mão, sábado às 14h, R$ 70. Te lembro na sexta 😊' },
     { tipo: 'dia', texto: 'sexta-feira' },
     { tipo: 'manico', hora: '18:00', texto: 'Oi, Júlia! Amanhã às 14h tem pé e mão. Confirma?' },
     { tipo: 'cliente', hora: '18:04', texto: 'Confirmo!' },
