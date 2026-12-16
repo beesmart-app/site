@@ -18,8 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Nunito:wght@400;700&amp;display=swap">
 <script src="formulario.js?v=6f984c06" defer></script>
+<script src="flutuante.js?v=e229d6cd" defer></script>
 <script src="conversa.js?v=b16e06f2" defer></script>
-<link rel="stylesheet" href="estilo.css?v=4fea79cc">
+<link rel="stylesheet" href="estilo.css?v=b95fdcaa">
 </head>
 <body>
 <a class="topo" href="./">
@@ -34,8 +35,19 @@
 <p class="destaque">A Manicô responde suas clientes no seu próprio número: mostra os horários livres, agenda, confirma e lembra na véspera. Você só atende.</p>
 <p class="gancho"><span><strong>Sem custo durante o teste</strong> para as manicures convidadas</span></p>
 <p class="acoes"><a class="botao" href="#testar">Quero testar primeiro</a></p>
+<p class="por-tras">Um produto da <a href="../">BeeSmart</a>, empresa de software de São Paulo desde 2024.</p>
 </div>
 <div class="heroi-conversa" id="conversa" aria-label="Exemplo de conversa da Manicô com uma cliente"></div>
+</section>
+
+<section id="dor" aria-labelledby="t-dor">
+<h2 id="t-dor">Parece com o seu dia?</h2>
+<ul class="dores">
+<li>Parar o atendimento, com a mão ocupada, para responder "tem horário?".</li>
+<li>Confirmar cliente por cliente na véspera, uma mensagem de cada vez.</li>
+<li>Cliente que marca, não avisa e não aparece.</li>
+</ul>
+<p class="custo"><strong>Uma cliente que falta é R$ 70 perdidos</strong>, e o horário não volta. Duas faltas por mês já pesam no fim do mês.</p>
 </section>
 
 <section id="como-funciona" aria-labelledby="t-como">
@@ -47,12 +59,21 @@
 </ol>
 </section>
 
-<section id="beneficios" aria-labelledby="t-beneficios">
-<h2 id="t-beneficios">O que muda no seu dia</h2>
-<div class="cartoes">
-<div class="cartao"><h3>Menos tempo no celular</h3><p>Chega de parar o atendimento para responder "tem horário?". A Manicô responde por você, a qualquer hora.</p></div>
-<div class="cartao"><h3>Menos cliente faltando</h3><p>O lembrete da véspera pede confirmação. Se a cliente não responder, você fica sabendo a tempo.</p></div>
-<div class="cartao"><h3>Agenda sempre em dia</h3><p>Serviços, preços e horários ficam organizados, e você configura tudo conversando, pelo celular.</p></div>
+<section id="antes-depois" aria-labelledby="t-antes-depois">
+<h2 id="t-antes-depois">O que muda no seu dia</h2>
+<div class="comparacao">
+<div class="coluna antes"><h3>Sem a Manicô</h3><ul>
+<li>Você para o atendimento para responder mensagem.</li>
+<li>Confirma os horários um por um, na mão.</li>
+<li>Descobre a falta quando a cliente não chega.</li>
+<li>A agenda fica no caderno ou na cabeça.</li>
+</ul></div>
+<div class="coluna depois"><h3>Com a Manicô</h3><ul>
+<li>Ela responde por você, a qualquer hora.</li>
+<li>Confirma na hora e lembra na véspera sozinha.</li>
+<li>Você fica sabendo a tempo quem não confirmou.</li>
+<li>Serviços, preços e horários sempre organizados.</li>
+</ul></div>
 </div>
 </section>
 
@@ -79,6 +100,7 @@
 <p class="consentimento largo">Usamos estes dados só para falar com você sobre a Manicô, conforme a <a href="privacidade.html#interesse">política de privacidade</a>.</p>
 <p class="gancho largo"><span><strong>Sem custo durante o teste</strong> para as manicures convidadas</span></p>
 <div class="largo envio"><button class="botao" type="submit">Quero testar</button><p class="situacao" role="status" aria-live="polite"></p></div>
+<p class="por-tras largo">Um produto da <a href="../">BeeSmart</a>, empresa de software de São Paulo desde 2024.</p>
 </form>
 <form class="carrossel" id="passo2" hidden>
 <h3 id="passo2-titulo" tabindex="-1">Só mais alguns toques pra gente te conhecer</h3>
@@ -102,6 +124,7 @@
 <p class="alternativa">Prefere conversar? Chame a gente no <a href="https://ig.me/m/beesmart.app">Instagram @beesmart.app</a>.</p>
 </section>
 </main>
+<a class="flutuante" id="flutuante" href="#testar">Quero testar</a>
 <footer>
 <div>
 <nav aria-label="Rodapé">
