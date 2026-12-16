@@ -98,6 +98,27 @@
     cartao.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'start' });
   }
 
+  var AVISO_WHATSAPP = 'Informe o WhatsApp com DDD, por exemplo (11) 91234-5678.';
+
+  function digitosWhatsapp(valor) {
+    var digitos = String(valor).replace(/\D/g, '');
+    if (digitos.length > 11 && digitos.indexOf('55') === 0) { digitos = digitos.slice(2); }
+    return digitos;
+  }
+
+  function formatarWhatsapp(digitos) {
+    if (!digitos) { return ''; }
+    if (digitos.length <= 2) { return '(' + digitos; }
+    var resto = digitos.slice(2);
+    if (resto.length <= 4) { return '(' + digitos.slice(0, 2) + ') ' + resto; }
+    var corte = resto.length > 8 ? 5 : 4;
+    return '(' + digitos.slice(0, 2) + ') ' + resto.slice(0, corte) + '-' + resto.slice(corte);
+  }
+
+  function whatsappValido(digitos) {
+    return (digitos.length === 10 || digitos.length === 11) && digitos[0] !== '0';
+  }
+
   function primeiroNome(nome) { return (nome || '').trim().split(/\s+/)[0]; }
 
   function mostrarPainel(indice, focar) {
@@ -172,9 +193,23 @@
     return dados;
   }
 
+  passo1.whatsapp.addEventListener('input', function () {
+    var digitos = digitosWhatsapp(passo1.whatsapp.value).slice(0, 13);
+    passo1.whatsapp.value = formatarWhatsapp(digitos.length > 11 ? digitos.slice(0, 11) : digitos);
+    passo1.whatsapp.setCustomValidity(!digitos || whatsappValido(digitos) ? '' : AVISO_WHATSAPP);
+  });
+
   passo1.addEventListener('submit', function (evento) {
     evento.preventDefault();
     if (passo1.botcheck.checked) { return; }
+    var digitos = digitosWhatsapp(passo1.whatsapp.value);
+    if (!whatsappValido(digitos)) {
+      passo1.whatsapp.setCustomValidity(AVISO_WHATSAPP);
+      passo1.whatsapp.reportValidity();
+      return;
+    }
+    passo1.whatsapp.setCustomValidity('');
+    passo1.whatsapp.value = formatarWhatsapp(digitos);
     var botao = passo1.querySelector('button[type="submit"]');
     var dados = Object.fromEntries(new FormData(passo1));
     delete dados.botcheck;
