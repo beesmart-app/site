@@ -18,10 +18,10 @@
 
   raiz.innerHTML =
     '<div class="celular">' +
-    '<div class="celular-topo"><span class="avatar" aria-hidden="true">J</span><div><strong>Júlia</strong><span>cliente</span></div></div>' +
+    '<div class="celular-topo"><span class="avatar" aria-hidden="true">J</span><div><strong>Júlia</strong><span>online</span></div></div>' +
     '<div class="mensagens"></div>' +
-    '<button type="button" class="ver-de-novo" id="ver-de-novo" hidden>Ver de novo</button>' +
-    '</div>';
+    '</div>' +
+    '<button type="button" class="ver-de-novo" id="ver-de-novo" hidden>Ver a conversa de novo</button>';
   var mensagens = raiz.querySelector('.mensagens');
   var verDeNovo = raiz.querySelector('#ver-de-novo');
 
@@ -48,6 +48,13 @@
       var hora = document.createElement('span');
       hora.className = 'hora';
       hora.textContent = item.hora;
+      if (item.tipo === 'manico') {
+        var lido = document.createElement('span');
+        lido.className = 'lido';
+        lido.setAttribute('aria-hidden', 'true');
+        lido.textContent = ' ✓✓';
+        hora.append(lido);
+      }
       el.append(hora);
     }
     return el;

@@ -85,8 +85,7 @@
         contato = { nome: dados.nome, whatsapp: dados.whatsapp };
         avisar(passo1, '');
         passo1.hidden = true;
-        var abertura = document.querySelector('#testar > .chamada');
-        if (abertura) { abertura.hidden = true; }
+        document.querySelectorAll('#testar > .chamada, #testar > .gancho').forEach(function (el) { el.hidden = true; });
         passo2.hidden = false;
         mostrarPainel(0);
         document.getElementById('passo2-titulo').focus();
