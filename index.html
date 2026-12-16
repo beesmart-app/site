@@ -5,39 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BeeSmart Software e Consultoria</title>
 <meta name="description" content="BeeSmart Software e Consultoria: desenvolvimento e licenciamento de software, consultoria e suporte em tecnologia da informação. Criadora da Manicô.">
+<meta property="og:title" content="BeeSmart Software e Consultoria">
+<meta property="og:description" content="Desenvolvimento e licenciamento de software, consultoria e suporte em tecnologia da informação.">
+<meta property="og:image" content="https://beesmart.app/img/beesmart-banner.jpg">
+<meta property="og:url" content="https://beesmart.app/">
+<meta name="theme-color" content="#683AB7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,100;1,300&amp;display=swap">
 <style>
-:root { --mel: #F2B33D; --mel-escuro: #8A5A00; --tinta: #1B1A17; --suave: #55524B; --fundo: #FFFDF7; --linha: #ECE6D6; }
+:root { --roxo: #683AB7; --roxo-escuro: #4B2590; --amarelo: #FFD920; --tinta: #1E1530; --suave: #5B5468; --fundo: #F7F4FC; --linha: #E4DCF2; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--fundo); color: var(--tinta); font: 17px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-a { color: var(--mel-escuro); }
-header, main, footer > div { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-header { display: flex; align-items: center; gap: 12px; padding-top: 20px; }
-header span { font: 700 24px Sora, system-ui, sans-serif; letter-spacing: -0.5px; }
-h1, h2 { font-family: Sora, system-ui, sans-serif; line-height: 1.15; }
-h1 { font-size: clamp(32px, 6vw, 48px); margin: 48px 0 16px; }
-h2 { font-size: 24px; margin: 48px 0 12px; }
-.lead { font-size: 20px; color: var(--suave); max-width: 640px; margin: 0; }
-.servicos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; }
-.servicos li { background: #FFFFFF; border: 1px solid var(--linha); border-radius: 14px; padding: 16px 18px; }
-.produto { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; background: #FFFFFF; border: 1px solid var(--linha); border-radius: 18px; padding: 20px; text-decoration: none; color: inherit; }
-.produto:hover { border-color: var(--mel); }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 17px/1.6 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--roxo); }
+.marca { font-size: 30px; line-height: 1; letter-spacing: -0.5px; text-decoration: none; white-space: nowrap; }
+.marca b { color: var(--amarelo); font-weight: 700; }
+.marca i { color: #FFFFFF; font-weight: 100; }
+.topo { background: var(--roxo); color: #FFFFFF; border-bottom: 8px solid var(--amarelo); }
+.topo > div, main, footer > div { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+.topo nav { display: flex; align-items: center; padding-top: 22px; }
+.topo h1 { font-size: clamp(32px, 6vw, 50px); font-weight: 300; line-height: 1.1; margin: 56px 0 16px; max-width: 760px; }
+.topo h1 strong { font-weight: 700; color: var(--amarelo); }
+.topo p { font-size: 19px; color: #EDE6FA; max-width: 620px; margin: 0; padding-bottom: 56px; }
+h2 { font-size: 24px; font-weight: 500; margin: 48px 0 14px; }
+.servicos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+.servicos li { background: #FFFFFF; border: 1px solid var(--linha); border-top: 4px solid var(--amarelo); border-radius: 12px; padding: 16px 18px; font-weight: 500; }
+.produto { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; background: #FFFFFF; border: 1px solid var(--linha); border-radius: 16px; padding: 20px; text-decoration: none; color: inherit; }
+.produto:hover { border-color: var(--roxo); }
 .produto div { flex: 1 1 260px; }
-.produto strong { font: 700 22px Sora, system-ui, sans-serif; color: #8E1F4C; display: block; }
+.produto strong { font-size: 22px; font-weight: 700; color: #8E1F4C; display: block; }
 .produto span { color: var(--suave); }
-footer { border-top: 1px solid var(--linha); margin-top: 64px; padding: 24px 0 40px; color: var(--suave); font-size: 15px; }
+footer { background: var(--roxo-escuro); color: #E3DAF4; margin-top: 64px; padding: 28px 0 40px; font-size: 15px; }
+footer a { color: var(--amarelo); }
+footer .marca { font-size: 24px; display: inline-block; margin-bottom: 12px; }
 </style>
 </head>
 <body>
-<header>
-<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z" fill="#F2B33D"/><path d="M20 12 27.5 16.2v8.6L20 29l-7.5-4.2v-8.6Z" fill="#1B1A17"/></svg>
-<span>BeeSmart</span>
+<header class="topo">
+<div>
+<nav aria-label="BeeSmart"><a class="marca" href="./" aria-label="BeeSmart, início"><b>bee</b><i>smart</i></a></nav>
+<h1>Software sob medida e <strong>produtos simples</strong> para quem trabalha.</h1>
+<p>A BeeSmart desenvolve e mantém sistemas para empresas e cria produtos próprios que resolvem tarefas do dia a dia, do jeito mais direto possível.</p>
+</div>
 </header>
 <main>
-<h1>Software sob medida e produtos simples para quem trabalha.</h1>
-<p class="lead">A BeeSmart desenvolve e mantém sistemas para empresas e cria produtos próprios que resolvem tarefas do dia a dia, do jeito mais direto possível.</p>
-
 <h2>O que fazemos</h2>
 <ul class="servicos">
 <li>Desenvolvimento de software sob encomenda</li>
@@ -53,10 +63,11 @@ footer { border-top: 1px solid var(--linha); margin-top: 64px; padding: 24px 0 4
 </a>
 
 <h2>Contato</h2>
-<p>E-mail: <a href="mailto:contato@beesmart.app">contato@beesmart.app</a></p>
+<p>E-mail: <a href="mailto:contato@beesmart.app">contato@beesmart.app</a> · <a href="https://www.facebook.com/beesmartapp" rel="noopener">Facebook</a></p>
 </main>
 <footer>
 <div>
+<span class="marca"><b>bee</b><i>smart</i></span>
 <p>BEESMART SOFTWARE E CONSULTORIA LTDA · CNPJ 53.387.672/0001-68<br>Av. Paulista, 1471, Conj. 1110, Bela Vista, São Paulo/SP, CEP 01311-927</p>
 <p><a href="manico/privacidade.html">Política de privacidade da Manicô</a> · <a href="manico/termos.html">Termos de uso da Manicô</a></p>
 </div>
