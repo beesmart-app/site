@@ -15,6 +15,47 @@
   var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var contato = null;
   var atual = 0;
+  var CHAVE_ESTADO = 'manico-cadastro';
+  var VALIDADE_ESTADO_MS = 30 * 24 * 60 * 60 * 1000;
+
+  function lerEstado() {
+    try {
+      var estado = JSON.parse(localStorage.getItem(CHAVE_ESTADO) || 'null');
+      if (!estado || !estado.contato || Date.now() - estado.data > VALIDADE_ESTADO_MS) { return null; }
+      return estado;
+    } catch (erro) {
+      return null;
+    }
+  }
+
+  function salvarEstado(parcial) {
+    try {
+      var estado = Object.assign(lerEstado() || {}, parcial, { data: Date.now() });
+      localStorage.setItem(CHAVE_ESTADO, JSON.stringify(estado));
+    } catch (erro) { }
+  }
+
+  function apagarEstado() {
+    try { localStorage.removeItem(CHAVE_ESTADO); } catch (erro) { }
+  }
+
+  function marcadas() {
+    var guardadas = {};
+    passo2.querySelectorAll('input:checked').forEach(function (campo) {
+      (guardadas[campo.name] = guardadas[campo.name] || []).push(campo.value);
+    });
+    var observacao = passo2.querySelector('[name="observacao"]');
+    if (observacao && observacao.value.trim()) { guardadas.observacao = [observacao.value]; }
+    return guardadas;
+  }
+
+  function restaurarMarcadas(guardadas) {
+    Object.keys(guardadas || {}).forEach(function (campo) {
+      passo2.querySelectorAll('[name="' + campo + '"]').forEach(function (el) {
+        if (el.type === 'radio' || el.type === 'checkbox') { el.checked = guardadas[campo].indexOf(el.value) >= 0; } else { el.value = guardadas[campo][0]; }
+      });
+    });
+  }
 
   function avisar(form, texto, tipo) {
     var situacao = form.querySelector('.situacao');
@@ -73,16 +114,50 @@
       if (i === indice) { ponto.setAttribute('aria-current', 'step'); } else { ponto.removeAttribute('aria-current'); }
     });
     voltar.hidden = indice === 0;
+    if (contato) { salvarEstado({ painel: indice }); }
     avancar.textContent = indice === paineis.length - 1 ? 'Enviar' : 'Avançar';
     if (focar) { paineis[indice].querySelector('.so-leitor').focus({ preventScroll: true }); }
   }
 
-  function concluir() {
+  function mostrarPasso2(etapa) {
+    passo1.hidden = true;
+    document.querySelectorAll('#testar > .chamada, #testar > h2').forEach(function (el) { el.hidden = true; });
+    passo2.hidden = false;
+    document.getElementById('passo2-intro').hidden = etapa !== 'anuncio';
+    document.getElementById('passo2-etapas').hidden = etapa === 'anuncio';
+  }
+
+  function mostrarPronto(retorno) {
     var nome = primeiroNome(contato.nome);
-    document.getElementById('pronto-titulo').textContent = nome ? 'Pronto, ' + nome + ', você está na lista.' : 'Pronto, você está na lista.';
+    var titulo = retorno ? 'Você já está na lista' : 'Pronto, você está na lista';
+    if (nome) { titulo = retorno ? 'Você já está na lista, ' + nome + '.' : 'Pronto, ' + nome + ', você está na lista.'; } else { titulo += '.'; }
+    document.getElementById('pronto-titulo').textContent = titulo;
     document.getElementById('pronto-whatsapp').textContent = contato.whatsapp;
+    passo1.hidden = true;
+    document.querySelectorAll('#testar > .chamada, #testar > h2').forEach(function (el) { el.hidden = true; });
     passo2.hidden = true;
     pronto.hidden = false;
+  }
+
+  function recomecar() {
+    apagarEstado();
+    contato = null;
+    passo1.reset();
+    passo2.reset();
+    pronto.hidden = true;
+    passo2.hidden = true;
+    document.getElementById('passo2-intro').hidden = false;
+    document.getElementById('passo2-etapas').hidden = true;
+    mostrarPainel(0);
+    document.querySelectorAll('#testar > .chamada, #testar > h2').forEach(function (el) { el.hidden = false; });
+    passo1.hidden = false;
+    document.getElementById('f-nome').focus({ preventScroll: true });
+    trazerCartao();
+  }
+
+  function concluir() {
+    salvarEstado({ etapa: 'concluido' });
+    mostrarPronto(false);
     pronto.focus({ preventScroll: true });
     trazerCartao();
   }
@@ -110,11 +185,10 @@
     enviar(dados)
       .then(function () {
         contato = { nome: dados.nome, whatsapp: dados.whatsapp };
+        salvarEstado({ contato: contato, etapa: 'anuncio', painel: 0, respostas: {} });
         if (window.medir) { window.medir('generate_lead', { formulario: 'manico' }); }
         avisar(passo1, '');
-        passo1.hidden = true;
-        document.querySelectorAll('#testar > .chamada, #testar > h2').forEach(function (el) { el.hidden = true; });
-        passo2.hidden = false;
+        mostrarPasso2('anuncio');
         mostrarPainel(0);
         document.getElementById('passo2-titulo').focus({ preventScroll: true });
         trazerCartao();
@@ -164,12 +238,29 @@
   pular.addEventListener('click', finalizar);
 
   document.getElementById('comecar').addEventListener('click', function () {
-    document.getElementById('passo2-intro').hidden = true;
-    document.getElementById('passo2-etapas').hidden = false;
+    salvarEstado({ etapa: 'perguntas' });
+    mostrarPasso2('perguntas');
     mostrarPainel(0, true);
     trazerCartao();
   });
   document.getElementById('agora-nao').addEventListener('click', concluir);
+
+  passo2.addEventListener('change', function () { if (contato) { salvarEstado({ respostas: marcadas() }); } });
+  passo2.addEventListener('input', function () { if (contato) { salvarEstado({ respostas: marcadas() }); } });
+  document.getElementById('refazer').addEventListener('click', recomecar);
+  document.getElementById('comecar-de-novo').addEventListener('click', recomecar);
+
+  var guardado = lerEstado();
+  if (guardado) {
+    contato = guardado.contato;
+    if (guardado.etapa === 'concluido') {
+      mostrarPronto(true);
+    } else {
+      restaurarMarcadas(guardado.respostas);
+      mostrarPasso2(guardado.etapa === 'perguntas' ? 'perguntas' : 'anuncio');
+      mostrarPainel(guardado.etapa === 'perguntas' ? Math.min(guardado.painel || 0, paineis.length - 1) : 0);
+    }
+  }
 
   var AVANCO_AUTOMATICO_MS = 350;
   passo2.addEventListener('click', function (evento) {

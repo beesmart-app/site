@@ -342,3 +342,4 @@ main > section > h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 18px; }
 .pergunta legend span { display: block; font-family: "Nunito", system-ui, sans-serif; font-size: 15px; font-weight: 400; margin-top: 4px; }
 .carrossel .campo label { font-family: "Outfit", system-ui, sans-serif; font-size: 22px; line-height: 1.25; }
 .carrossel .campo label span { display: block; font-family: "Nunito", system-ui, sans-serif; font-size: 15px; }
+.carrossel .recomecar { display: block; margin: 18px auto 0; font-size: 14px; color: var(--texto-suave); font-weight: 400; }
