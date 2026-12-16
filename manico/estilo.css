@@ -370,8 +370,7 @@ main > section > h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 18px; }
   .destaques li::before { content: "✓"; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; color: var(--vinho); border: 2px solid var(--nude); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
 }
 
-.celular-topo .pausar { margin-left: auto; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .5); background: transparent; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; position: relative; }
-.celular-topo .pausar::before { content: ""; position: absolute; inset: -6px; }
+.celular-topo .pausar { margin-left: auto; min-height: 44px; padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .5); background: transparent; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; position: relative; }
 .celular-topo .pausar:focus-visible { outline: 3px solid var(--nude); outline-offset: 2px; }
 #duvidas summary { list-style: none; justify-content: space-between; gap: 16px; }
 #duvidas summary::-webkit-details-marker { display: none; }
