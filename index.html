@@ -181,6 +181,8 @@ footer p { margin: 0 0 8px; }
 .escondido { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .contato dl { margin-top: 24px; }
 </style>
+<link rel="stylesheet" href="consentimento.css?v=7ee6b18d">
+<script src="consentimento.js?v=63d27cdf" data-politica="privacidade.html" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -429,7 +431,7 @@ footer p { margin: 0 0 8px; }
 <span class="marca"><img src="img/abelha.png" alt="" width="60" height="60"><span><b>bee</b><i>smart</i></span></span>
 <p>BEESMART SOFTWARE E CONSULTORIA LTDA · CNPJ 53.387.672/0001-68 · aberta em 2024</p>
 <p>Av. Paulista, 1471, Conj. 1110, Bela Vista, São Paulo/SP, CEP 01311-927</p>
-<p><a href="privacidade.html">Política de privacidade</a> · <a href="manico/">Manicô</a> · <a href="https://www.instagram.com/beesmart.app/">Instagram</a> · <a href="https://www.facebook.com/beesmartapp">Facebook</a></p>
+<p><a href="privacidade.html">Política de privacidade</a> · <a href="manico/">Manicô</a> · <a href="https://www.instagram.com/beesmart.app/">Instagram</a> · <a href="https://www.facebook.com/beesmartapp">Facebook</a> · <button type="button" class="link-cookies" data-preferencias-cookies>Preferências de cookies</button></p>
 </div>
 </footer>
 
@@ -475,6 +477,7 @@ footer p { margin: 0 0 8px; }
       .then(function (resposta) { return resposta.json(); })
       .then(function (json) {
         if (!json.success) { throw new Error(json.message); }
+        if (window.medir) { window.medir('generate_lead', { formulario: 'beesmart' }); }
         confirmar(dados.nome, dados.email);
       })
       .catch(function () {
@@ -493,6 +496,7 @@ footer p { margin: 0 0 8px; }
   new IntersectionObserver(function (itens) { topoVisivel = itens[0].isIntersecting; atualizar(); }).observe(document.querySelector('.topo'));
   new IntersectionObserver(function (itens) { contatoVisivel = itens[0].isIntersecting; atualizar(); }, { threshold: 0.15 }).observe(document.getElementById('contato'));
   balao.addEventListener('click', function (evento) {
+    if (window.medir) { window.medir('balao_clique', {}); }
     var nome = document.getElementById('f-nome');
     var form = document.getElementById('formulario');
     if (form.hidden) { return; }
@@ -502,6 +506,14 @@ footer p { margin: 0 0 8px; }
     history.replaceState(null, '', '#contato');
   });
 })();
+</script>
+<script>
+document.querySelectorAll('#contato a, footer a').forEach(function (link) {
+  var href = link.getAttribute('href') || '';
+  var canal = href.indexOf('mailto:') === 0 ? 'email' : href.indexOf('instagram') >= 0 ? 'instagram' : href.indexOf('facebook') >= 0 ? 'facebook' : href.indexOf('github') >= 0 ? 'github' : '';
+  if (!canal) { return; }
+  link.addEventListener('click', function () { if (window.medir) { window.medir('contato_clique', { canal: canal }); } });
+});
 </script>
 </body>
 </html>

@@ -16,6 +16,7 @@
 
   botao.addEventListener('click', function (evento) {
     evento.preventDefault();
+    if (window.medir) { window.medir('cta_clique', { local: 'flutuante' }); }
     var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     formulario.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'start' });
     var nome = document.getElementById('f-nome');

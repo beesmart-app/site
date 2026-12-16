@@ -102,7 +102,10 @@
     ROTEIRO.forEach(function (item) { mensagens.append(criar(item)); });
   }
 
-  verDeNovo.addEventListener('click', function () { tocar(); });
+  verDeNovo.addEventListener('click', function () {
+    if (window.medir) { window.medir('ver_conversa_de_novo', {}); }
+    tocar();
+  });
 
   if (reduzido) {
     mostrarTudo();

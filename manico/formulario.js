@@ -83,6 +83,7 @@
     enviar(dados)
       .then(function () {
         contato = { nome: dados.nome, whatsapp: dados.whatsapp };
+        if (window.medir) { window.medir('generate_lead', { formulario: 'manico' }); }
         avisar(passo1, '');
         passo1.hidden = true;
         document.querySelectorAll('#testar > .chamada').forEach(function (el) { el.hidden = true; });
@@ -112,7 +113,10 @@
     pular.disabled = true;
     avisar(passo2, 'Enviando...');
     enviar(dados)
-      .then(concluir)
+      .then(function () {
+        if (window.medir) { window.medir('respostas_enviadas', { quantidade: Object.keys(dados).length - 5 }); }
+        concluir();
+      })
       .catch(function () {
         avisar(passo2, 'Não foi possível enviar as respostas agora. Seu contato já chegou; a gente te chama no WhatsApp.', 'erro');
       })
@@ -128,4 +132,12 @@
   });
 
   pular.addEventListener('click', finalizar);
+
+  var chamadaTopo = document.querySelector('#topo-manico a.botao');
+  if (chamadaTopo) {
+    chamadaTopo.addEventListener('click', function () { if (window.medir) { window.medir('cta_clique', { local: 'topo' }); } });
+  }
+  document.querySelectorAll('a[href*="instagram.com"], a[href*="ig.me"]').forEach(function (link) {
+    link.addEventListener('click', function () { if (window.medir) { window.medir('instagram_clique', {}); } });
+  });
 })();
