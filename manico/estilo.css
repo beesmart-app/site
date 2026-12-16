@@ -347,8 +347,15 @@ main > section > h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 18px; }
 @media (min-width: 860px) {
   .heroi { padding-top: 0; }
   .heroi-lado { gap: 10px; }
-  .mensagens { height: 320px; }
+  .mensagens { height: 360px; }
   .celular-topo { padding: 10px 16px; }
   .heroi-lado .gancho { margin-top: 2px; padding: 8px 12px; gap: 8px; font-size: 14px; white-space: nowrap; }
   .heroi-lado .acoes .botao { min-height: 52px; }
+}
+
+.destaques { display: none; }
+@media (min-width: 860px) {
+  .destaques { display: grid; gap: 10px; list-style: none; padding: 0; margin: -6px 0 22px; }
+  .destaques li { position: relative; padding-left: 34px; margin: 0; color: var(--texto); }
+  .destaques li::before { content: "✓"; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; color: var(--vinho); border: 2px solid var(--nude); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
 }
