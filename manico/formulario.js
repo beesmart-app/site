@@ -46,6 +46,17 @@
 
   function assunto(nome, whatsapp) { return 'Manicô: ' + nome.trim() + ' · ' + whatsapp.trim(); }
 
+  function trazerCartao() {
+    var cartao = document.getElementById('testar');
+    var margem = parseFloat(getComputedStyle(cartao).scrollMarginTop) || 0;
+    cartao.style.marginBottom = '';
+    var abaixo = document.documentElement.scrollHeight - (cartao.getBoundingClientRect().top + window.scrollY);
+    var falta = window.innerHeight - abaixo + margem;
+    if (falta > 0) { cartao.style.marginBottom = (parseFloat(getComputedStyle(cartao).marginBottom) + falta) + 'px'; }
+    var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cartao.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'start' });
+  }
+
   function primeiroNome(nome) { return (nome || '').trim().split(/\s+/)[0]; }
 
   function mostrarPainel(indice, focar) {
@@ -63,7 +74,7 @@
     });
     voltar.hidden = indice === 0;
     avancar.textContent = indice === paineis.length - 1 ? 'Enviar' : 'Avançar';
-    if (focar) { paineis[indice].querySelector('.so-leitor').focus(); }
+    if (focar) { paineis[indice].querySelector('.so-leitor').focus({ preventScroll: true }); }
   }
 
   function concluir() {
@@ -72,7 +83,8 @@
     document.getElementById('pronto-whatsapp').textContent = contato.whatsapp;
     passo2.hidden = true;
     pronto.hidden = false;
-    pronto.focus();
+    pronto.focus({ preventScroll: true });
+    trazerCartao();
   }
 
   function respostas() {
@@ -104,7 +116,8 @@
         document.querySelectorAll('#testar > .chamada, #testar > h2').forEach(function (el) { el.hidden = true; });
         passo2.hidden = false;
         mostrarPainel(0);
-        document.getElementById('passo2-titulo').focus();
+        document.getElementById('passo2-titulo').focus({ preventScroll: true });
+        trazerCartao();
       })
       .catch(function () {
         avisar(passo1, 'Não foi possível enviar agora. Chame a gente no Instagram @beesmart.app.', 'erro');
@@ -154,6 +167,7 @@
     document.getElementById('passo2-intro').hidden = true;
     document.getElementById('passo2-etapas').hidden = false;
     mostrarPainel(0, true);
+    trazerCartao();
   });
   document.getElementById('agora-nao').addEventListener('click', concluir);
 
