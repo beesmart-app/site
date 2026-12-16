@@ -473,6 +473,7 @@ footer p { margin: 0 0 8px; }
     mostrar('Enviando...');
     var dados = Object.fromEntries(new FormData(form));
     delete dados.botcheck;
+    dados.subject = 'Contato pelo site: ' + dados.nome.trim() + (dados.empresa && dados.empresa.trim() ? ' · ' + dados.empresa.trim() : '');
     fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(dados) })
       .then(function (resposta) { return resposta.json(); })
       .then(function (json) {

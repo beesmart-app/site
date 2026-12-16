@@ -33,6 +33,8 @@
       .then(function (json) { if (!json.success) { throw new Error(json.message); } });
   }
 
+  function assunto(nome, whatsapp) { return 'Manicô: ' + nome.trim() + ' · ' + whatsapp.trim(); }
+
   function primeiroNome(nome) { return (nome || '').trim().split(/\s+/)[0]; }
 
   function mostrarPainel(indice, focar) {
@@ -78,6 +80,8 @@
     var botao = passo1.querySelector('button[type="submit"]');
     var dados = Object.fromEntries(new FormData(passo1));
     delete dados.botcheck;
+    dados.subject = assunto(dados.nome, dados.whatsapp);
+    dados.etapa = 'contato';
     botao.disabled = true;
     avisar(passo1, 'Enviando...');
     enviar(dados)
@@ -103,9 +107,11 @@
 
   function finalizar() {
     var dados = respostas();
-    if (!Object.keys(dados).length) { concluir(); return; }
+    var quantidade = Object.keys(dados).length;
+    if (!quantidade) { concluir(); return; }
     dados.access_key = CHAVE;
-    dados.subject = 'Manicô: respostas de ' + contato.nome;
+    dados.subject = assunto(contato.nome, contato.whatsapp);
+    dados.etapa = 'respostas';
     dados.from_name = 'Site Manicô';
     dados.nome = contato.nome;
     dados.whatsapp = contato.whatsapp;
@@ -114,7 +120,7 @@
     avisar(passo2, 'Enviando...');
     enviar(dados)
       .then(function () {
-        if (window.medir) { window.medir('respostas_enviadas', { quantidade: Object.keys(dados).length - 5 }); }
+        if (window.medir) { window.medir('respostas_enviadas', { quantidade: quantidade }); }
         concluir();
       })
       .catch(function () {
