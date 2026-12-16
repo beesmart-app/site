@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BeeSmart · Consultoria e desenvolvimento para sistemas que não podem parar</title>
-<meta name="description" content="BeeSmart Software e Consultoria, São Paulo: arquitetura, modernização de sistemas, integrações com ERP, infraestrutura e IA aplicada. Fundada em 2024 por Lucas V. Rocha.">
+<meta name="description" content="BeeSmart Software e Consultoria, São Paulo: sustentação e modernização de sistemas legados, novas aplicações, agentes de IA e produtos digitais. Contrato, nota fiscal e sigilo. Fundada em 2024 por Lucas V. Rocha.">
 <meta property="og:title" content="BeeSmart Software e Consultoria">
 <meta property="og:description" content="Consultoria e desenvolvimento para sistemas que não podem parar.">
 <meta property="og:image" content="https://beesmart.app/img/beesmart-banner.jpg">
@@ -85,6 +85,10 @@ h3 { font-size: 20px; line-height: 1.25; margin: 0 0 8px; }
 .etapas p { margin: 0; color: var(--suave); }
 .principios { margin: 16px 0 0; padding: 22px 24px; background: var(--roxo-claro); border-radius: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px 28px; }
 .principios p { margin: 0; }
+.garantias { margin: 16px 0 0; padding: 24px; background: #FFFFFF; border: 1px solid var(--linha); border-left: 6px solid var(--amarelo); border-radius: 16px; }
+.garantias h3 { margin: 0 0 10px; }
+.garantias ul { margin: 0; padding-left: 20px; color: var(--suave); display: grid; gap: 6px; }
+.garantias strong { color: var(--tinta); font-weight: 600; }
 
 .faixa-fundador { background: #FFFFFF; border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); margin-top: 72px; padding: 64px 0; }
 .fundador { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 48px; align-items: start; }
@@ -119,7 +123,13 @@ h3 { font-size: 20px; line-height: 1.25; margin: 0 0 8px; }
 .tecnologias { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .tecnologias li { background: #FFFFFF; border: 1px solid var(--linha); border-radius: 999px; padding: 6px 14px; font-weight: 500; font-size: 16px; }
 
-.contato { background: var(--roxo); color: #FFFFFF; border-radius: 24px; padding: 40px 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px 48px; align-items: center; }
+.perguntas { display: grid; gap: 10px; max-width: 820px; }
+.perguntas details { background: #FFFFFF; border: 1px solid var(--linha); border-radius: 14px; padding: 0 22px; }
+.perguntas summary { cursor: pointer; font-weight: 600; padding: 16px 0; min-height: 44px; }
+.perguntas summary:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px; }
+.perguntas details p { margin: 0 0 18px; color: var(--suave); }
+.contato { background: var(--roxo); color: #FFFFFF; border-radius: 24px; padding: 40px 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 48px; align-items: start; }
+@media (max-width: 600px) { .contato { padding: 28px 18px; } }
 .contato h2 { font-size: clamp(28px, 4vw, 36px); line-height: 1.12; margin: 0 0 10px; }
 .contato p { color: #EDE6FA; margin: 0; }
 .contato dl { margin: 0; display: grid; gap: 10px; }
@@ -133,6 +143,36 @@ footer .marca { font-size: 24px; margin-bottom: 14px; }
 footer .marca img { width: 44px; height: 44px; }
 footer p { margin: 0 0 8px; }
 
+.formulario[hidden], .confirmacao[hidden] { display: none; }
+.formulario { background: #FFFFFF; color: var(--tinta); border-radius: 18px; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px 16px; align-self: start; }
+.formulario .largo { grid-column: 1 / -1; }
+.formulario .campo { display: grid; gap: 4px; }
+.formulario label { font-size: 15px; font-weight: 600; color: var(--tinta); }
+.formulario label span { font-weight: 400; color: var(--suave); }
+.formulario input, .formulario textarea { font: inherit; font-size: 16px; color: var(--tinta); background: var(--fundo); border: 1px solid #CFC3E6; border-radius: 10px; padding: 10px 12px; min-height: 44px; width: 100%; }
+.formulario textarea { resize: vertical; }
+.formulario input:focus-visible, .formulario textarea:focus-visible { outline: 3px solid var(--roxo); outline-offset: 1px; }
+.formulario .consentimento { margin: 0; font-size: 14px; color: var(--suave); }
+.contato .formulario a { color: var(--roxo); }
+.formulario .botao { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.formulario .botao[disabled] { opacity: .6; cursor: wait; }
+.formulario .envio { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.formulario .situacao { margin: 0; font-size: 15px; color: var(--suave); }
+.formulario .situacao.ok { color: #1D6B3A; font-weight: 600; }
+.formulario .situacao.erro { color: #A3122B; font-weight: 600; }
+.confirmacao { background: #FFFFFF; color: var(--tinta); border-radius: 18px; padding: 28px; align-self: start; }
+.confirmacao:focus { outline: none; }
+.confirmacao .selo { width: 52px; height: 52px; border-radius: 50%; background: var(--amarelo); color: var(--roxo-escuro); display: grid; place-items: center; font-size: 28px; font-weight: 700; margin: 0 0 14px; }
+.confirmacao h3 { font-size: 24px; margin: 0 0 16px; }
+.confirmacao .proximos { font-weight: 600; margin: 0 0 8px; color: var(--tinta); }
+.confirmacao ol { margin: 0 0 18px; padding-left: 22px; color: var(--suave); display: grid; gap: 6px; }
+.confirmacao ol strong { color: var(--tinta); }
+.confirmacao .enquanto { margin: 0 0 16px; color: var(--suave); }
+.contato .confirmacao a { color: var(--roxo); }
+.link-botao { background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-weight: 600; color: var(--roxo); text-decoration: underline; cursor: pointer; }
+.link-botao:focus-visible { outline: 3px solid var(--roxo); outline-offset: 3px; }
+.escondido { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contato dl { margin-top: 24px; }
 </style>
 </head>
 <body>
@@ -144,6 +184,7 @@ footer p { margin: 0 0 8px; }
 <ul>
 <li><a href="#servicos">Serviços</a></li>
 <li><a href="#atuacao">Atuação</a></li>
+<li><a href="#contratacao">Contratação</a></li>
 <li><a href="#fundador">Fundador</a></li>
 <li><a href="#produtos">Produtos</a></li>
 <li><a href="#contato">Contato</a></li>
@@ -151,7 +192,7 @@ footer p { margin: 0 0 8px; }
 </nav>
 <div class="heroi">
 <h1>Consultoria e desenvolvimento para <em>sistemas que não podem parar.</em></h1>
-<p class="lead">Arquitetura, modernização, integrações e infraestrutura para empresas que dependem de software no dia a dia, com entregas graduais e risco controlado em cada etapa.</p>
+<p class="lead">Sustentação de sistemas legados, modernização, novas aplicações e agentes de IA para empresas que dependem de software para vender, atender e operar. Entregas em etapas, com contrato, nota fiscal e sigilo.</p>
 <p class="fundador-mini"><img src="img/lucas-v-rocha.jpg" alt="Foto de Lucas V. Rocha"><span>Fundada em 2024 por <strong>Lucas V. Rocha</strong>, arquiteto de software com mais de 20 anos de experiência em software e infraestrutura.</span></p>
 <div class="acoes">
 <a class="botao" href="#contato">Falar com a BeeSmart</a>
@@ -162,7 +203,7 @@ footer p { margin: 0 0 8px; }
 </header>
 <div class="fatos">
 <ul class="largura">
-<li><strong>Desde 2024</strong> · empresa aberta</li>
+<li><strong>+20 anos</strong> de experiência · BeeSmart desde 2024</li>
 <li><strong>São Paulo</strong> · atendimento remoto em todo o Brasil</li>
 <li><strong>CNPJ</strong> 53.387.672/0001-68</li>
 </ul>
@@ -174,32 +215,32 @@ footer p { margin: 0 0 8px; }
 <section id="servicos" aria-labelledby="t-servicos">
 <div class="cabeca">
 <h2 id="t-servicos">O que fazemos</h2>
-<p>Entramos em sistemas que já sustentam o negócio, separamos a complexidade essencial da dívida acumulada e conduzimos a evolução possível, sem perder o que funciona.</p>
+<p>Do sistema antigo que ninguém quer mexer ao produto novo que ainda não existe.</p>
 </div>
 <div class="grade">
-<div class="cartao"><h3>Modernização de sistemas</h3><p>Evolução incremental de aplicações Java, web, desktop e mobile, sem reescrever tudo: versionamento, compatibilidade entre cliente e servidor e migração em etapas.</p></div>
-<div class="cartao"><h3>Integrações e plataformas</h3><p>APIs e processamento assíncrono ligando ERP, PDV, canais digitais e operação, com cada integração isolada e validada antes de propagar.</p></div>
-<div class="cartao"><h3>Produtos para operações críticas</h3><p>Aplicativos que funcionam offline em campo, sincronização com o ERP, documentos fiscais e impressão térmica.</p></div>
-<div class="cartao"><h3>Infraestrutura e DevOps</h3><p>Linux, virtualização com Proxmox, Docker, Tomcat e PostgreSQL, backups, observabilidade e diagnóstico de desempenho.</p></div>
-<div class="cartao"><h3>IA aplicada ao trabalho</h3><p>Agentes de IA com execução isolada e pontos de verificação para análise, triagem e automação, sempre com revisão humana antes de chegar ao cliente.</p></div>
-<div class="cartao"><h3>Liderança técnica</h3><p>Diagnóstico, decisões de arquitetura e releases, como responsável técnico ou em consultoria recorrente.</p></div>
+<div class="cartao"><h3>Sustentação de sistemas</h3><p>O sistema roda o negócio e precisa de alguém que responda por ele: correções, suporte técnico, atualizações, servidores e backups, com prioridade para o que afeta a operação.</p></div>
+<div class="cartao"><h3>Manutenção de sistema legado</h3><p>Sistema antigo, sem documentação ou herdado de outro fornecedor? Entendemos e documentamos antes de mexer, e só então passamos a evoluir.</p></div>
+<div class="cartao"><h3>Refatoração e modernização</h3><p>O sistema funciona, mas cada mudança virou risco. Modernizamos por partes, sem reescrever tudo e sem parar a operação.</p></div>
+<div class="cartao"><h3>Novas aplicações</h3><p>Aplicativos, sistemas web e integrações com ERP, PDV e canais digitais, inclusive aplicativos que funcionam sem internet em campo.</p></div>
+<div class="cartao"><h3>IA e agentes de atendimento</h3><p>Agentes que atendem clientes no WhatsApp, fazem triagem e automatizam tarefas, com regras claras e revisão humana onde importa.</p></div>
+<div class="cartao"><h3>Produtos digitais</h3><p>Da ideia ao produto no ar: validação com usuários reais, primeira versão enxuta e evolução a partir do uso.</p></div>
 </div>
 </section>
 
 <section id="atuacao" aria-labelledby="t-atuacao">
 <div class="cabeca">
 <h2 id="t-atuacao">Atuação da BeeSmart</h2>
-<p>Trabalho em andamento e recente, como prestadora de serviço. Os clientes não são identificados.</p>
+<p>Projetos que a BeeSmart conduz para clientes.</p>
 </div>
 <div class="atuacao">
 <article>
 <p class="periodo">Desde 2024 · em andamento</p>
 <h3>Força de vendas mobile integrada a ERP</h3>
-<p>Evolução contínua de um ecossistema de vendas em produção, com aplicativo offline em Android e Windows, servidor web e licenciamento: arquitetura, desenvolvimento, releases e suporte.</p>
+<p>Responsável pelo aplicativo de vendas de um ecossistema integrado a ERP, em uso diário por equipes de vendas em campo: arquitetura, desenvolvimento, releases e suporte. Funciona sem internet, em Android e Windows.</p>
 <ul>
-<li>adequação à reforma tributária (IBS e CBS) no pedido e no documento fiscal;</li>
-<li>impressão térmica por Bluetooth com novos modelos de impressora;</li>
-<li>versões de cliente e servidor convivendo em campo, sem parar a operação.</li>
+<li>reforma tributária (IBS e CBS) no pedido e no documento fiscal;</li>
+<li>impressão por Bluetooth em novos modelos de impressora;</li>
+<li>versões novas e antigas convivendo em campo, sem parar as vendas.</li>
 </ul>
 </article>
 <article>
@@ -207,9 +248,9 @@ footer p { margin: 0 0 8px; }
 <h3>Plataforma de pedidos multicanal</h3>
 <p>Evolução e suporte de uma plataforma que liga pedidos digitais, atendimento, ERP, PDV e cozinha.</p>
 <ul>
-<li>integrações isoladas, com validação antes de propagar;</li>
-<li>processamento assíncrono dos pedidos;</li>
-<li>apoio à operação diária das empresas que usam a plataforma.</li>
+<li>integrações com ERP e PDV, cada uma testada antes de ir ao ar;</li>
+<li>pedidos processados em fila, sem travar nos horários de pico;</li>
+<li>suporte à operação diária das empresas que usam a plataforma.</li>
 </ul>
 </article>
 </div>
@@ -218,7 +259,7 @@ footer p { margin: 0 0 8px; }
 <section id="como" aria-labelledby="t-como">
 <div class="cabeca">
 <h2 id="t-como">Como trabalhamos</h2>
-<p>Formatos que cabem no momento de cada empresa, do primeiro diagnóstico à evolução contínua.</p>
+<p>Do primeiro diagnóstico à evolução contínua, em etapas que você acompanha.</p>
 </div>
 <ol class="etapas">
 <li><h3>Diagnóstico</h3><p>Leitura do sistema, da operação e dos riscos, com prioridades claras.</p></li>
@@ -231,6 +272,28 @@ footer p { margin: 0 0 8px; }
 <p><strong>Compatibilidade primeiro.</strong> Versões novas convivem com as antigas em campo.</p>
 <p><strong>Risco em cada etapa.</strong> Entregas pequenas, verificáveis e reversíveis.</p>
 <p><strong>Operação contínua.</strong> O negócio não para enquanto o sistema muda.</p>
+</div>
+</section>
+
+<section id="contratacao" aria-labelledby="t-contratacao">
+<div class="cabeca">
+<h2 id="t-contratacao">Formas de contratação</h2>
+<p>Escolha o formato que cabe no momento da empresa. Todos com contrato e nota fiscal.</p>
+</div>
+<div class="grade">
+<div class="cartao"><h3>Projeto fechado</h3><p>Escopo, prazo e entregas definidos antes de começar. Indicado para sistemas novos, modernizações e produtos.</p></div>
+<div class="cartao"><h3>Horas sob demanda</h3><p>Contratação de horas para ajustes, correções, diagnósticos e apoio técnico pontual.</p></div>
+<div class="cartao"><h3>Pacote mensal ou anual</h3><p>Sustentação contínua com horas reservadas todo mês e prioridade no atendimento.</p></div>
+</div>
+<div class="garantias">
+<h3>Ao contratar a BeeSmart</h3>
+<ul>
+<li><strong>Contrato e nota fiscal</strong> em todos os formatos.</li>
+<li><strong>Sigilo assinado</strong> antes de qualquer acesso ao sistema ou aos dados.</li>
+<li><strong>O código é da sua empresa:</strong> código, documentação e acessos ficam com você.</li>
+<li><strong>Acesso só ao necessário,</strong> revogado ao fim do trabalho.</li>
+<li><strong>Nada fica na cabeça de uma pessoa só:</strong> decisões e procedimentos documentados e versionados junto do código.</li>
+</ul>
 </div>
 </section>
 
@@ -248,7 +311,7 @@ footer p { margin: 0 0 8px; }
 <p class="bio">Começou em 2003 informatizando uma operação do zero: rede, servidores, sistemas, telefonia, segurança e suporte. Desde então trata código, infraestrutura, pessoas e negócio como um só problema. Antes de fundar a BeeSmart, foi desenvolvedor e responsável técnico por sistemas corporativos de grande uso.</p>
 <ul class="carreira" aria-label="Números da carreira do fundador">
 <li><strong>+20 anos</strong><span>em software, infraestrutura e negócio</span></li>
-<li><strong>+60 empresas</strong><span>e ~700 dispositivos num ecossistema de vendas que ajudou a construir</span></li>
+<li><strong>+60 empresas</strong><span>já usaram o ecossistema de vendas que ajudou a construir</span></li>
 <li><strong>~700/dia</strong><span>pedidos numa plataforma que criou do zero</span></li>
 </ul>
 <ol class="linha-tempo">
@@ -291,22 +354,61 @@ footer p { margin: 0 0 8px; }
 <p>Escolhidas pelo problema e pelo que a empresa já usa.</p>
 </div>
 <ul class="tecnologias">
-<li>Java</li><li>Spring</li><li>.NET</li><li>TypeScript</li><li>Angular</li><li>Node.js</li><li>APIs REST</li><li>PostgreSQL</li><li>SQLite</li><li>Android</li><li>Linux</li><li>Docker</li><li>Tomcat</li><li>Proxmox</li><li>Observabilidade</li><li>Agentes de IA</li>
+<li>Java</li><li>Spring</li><li>.NET</li><li>TypeScript</li><li>Angular</li><li>Node.js</li><li>APIs REST</li><li>PostgreSQL</li><li>SQLite</li><li>Android</li><li>Linux</li><li>Docker</li><li>Tomcat</li><li>Proxmox</li>
 </ul>
+</section>
+
+<section id="perguntas" aria-labelledby="t-perguntas">
+<div class="cabeca">
+<h2 id="t-perguntas">Perguntas frequentes</h2>
+</div>
+<div class="perguntas">
+<details><summary>A primeira conversa tem custo?</summary><p>Não. Na primeira conversa entendemos o sistema, o problema e o prazo, e dizemos com franqueza se e como podemos ajudar.</p></details>
+<details><summary>Vocês assumem um sistema de outro fornecedor, sem documentação?</summary><p>Sim. Começamos por um diagnóstico: entendemos e documentamos o que existe antes de mexer em produção.</p></details>
+<details><summary>Como é cobrado?</summary><p>Por projeto fechado, com escopo, prazo e entregas; por horas sob demanda; ou em pacote mensal ou anual de sustentação. Sempre com contrato e nota fiscal.</p></details>
+<details><summary>Quem vai trabalhar no projeto?</summary><p>O fundador conduz cada projeto pessoalmente, da primeira conversa à entrega. Você fala direto com quem decide e com quem faz.</p></details>
+<details><summary>De quem é o código e onde ficam os dados?</summary><p>O código, a documentação e os acessos são da sua empresa. Os dados ficam nos seus servidores ou serviços, e o acesso da BeeSmart é só o necessário, revogado ao fim do trabalho.</p></details>
+<details><summary>Em quanto tempo vocês respondem?</summary><p>Em até 1 dia útil. Em contratos de sustentação, o prazo de atendimento fica definido em contrato.</p></details>
+</div>
 </section>
 
 <section id="contato" aria-labelledby="t-contato">
 <div class="contato">
 <div>
 <h2 id="t-contato">Vamos conversar sobre o seu sistema?</h2>
-<p>Conte o que o sistema faz hoje, o que precisa mudar e em quanto tempo. A resposta vem de quem vai trabalhar no projeto.</p>
-<div class="acoes"><a class="botao" href="mailto:contato@beesmart.app">Escrever para a BeeSmart</a></div>
-</div>
+<p>Conte o que o sistema faz hoje, o que precisa mudar e em quanto tempo. A primeira conversa é gratuita, quem responde é quem vai trabalhar no projeto, e o sigilo pode ser assinado antes de você entrar nos detalhes.</p>
 <dl>
 <div><dt>E-mail</dt><dd><a href="mailto:contato@beesmart.app">contato@beesmart.app</a></dd></div>
+<div><dt>Resposta</dt><dd>Em até 1 dia útil</dd></div>
 <div><dt>Atendimento</dt><dd>Remoto, em todo o Brasil</dd></div>
 <div><dt>Redes</dt><dd><a href="https://www.instagram.com/beesmart.app/">Instagram</a> · <a href="https://www.facebook.com/beesmartapp">Facebook</a> · <a href="https://github.com/beesmart-app">GitHub</a></dd></div>
 </dl>
+</div>
+<form class="formulario" id="formulario" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="54cb3dcf-5541-4fd9-b635-a984bbff4341">
+<input type="hidden" name="subject" value="Novo contato pelo site beesmart.app">
+<input type="hidden" name="from_name" value="Site beesmart.app">
+<input type="checkbox" name="botcheck" class="escondido" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="120"></div>
+<div class="campo"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120"></div>
+<div class="campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+<div class="campo"><label for="f-telefone">Telefone ou WhatsApp <span>(opcional)</span></label><input id="f-telefone" name="telefone" type="tel" autocomplete="tel" maxlength="40"></div>
+<div class="campo largo"><label for="f-mensagem">O que o sistema faz hoje e o que precisa mudar?</label><textarea id="f-mensagem" name="mensagem" rows="5" required maxlength="4000"></textarea></div>
+<p class="consentimento largo">Usamos estes dados só para responder ao seu contato, conforme a <a href="privacidade.html">política de privacidade</a>.</p>
+<div class="largo envio"><button class="botao" type="submit">Enviar mensagem</button><p class="situacao" role="status" aria-live="polite"></p></div>
+</form>
+<div class="confirmacao" id="confirmacao" tabindex="-1" aria-labelledby="confirmacao-titulo" hidden>
+<p class="selo" aria-hidden="true">✓</p>
+<h3 id="confirmacao-titulo">Recebemos sua mensagem.</h3>
+<p class="proximos">O que acontece agora</p>
+<ol>
+<li>Em até 1 dia útil você recebe a resposta<span id="confirmacao-email"></span>.</li>
+<li>Marcamos a primeira conversa, sem custo.</li>
+<li>Se preferir, assinamos o sigilo antes dos detalhes técnicos.</li>
+</ol>
+<p class="enquanto">Enquanto isso, veja <a href="#como">como trabalhamos</a> ou acompanhe <a href="https://www.instagram.com/beesmart.app/">@beesmart.app</a> no Instagram.</p>
+<button type="button" class="link-botao" id="outra-mensagem">Enviar outra mensagem</button>
+</div>
 </div>
 </section>
 
@@ -322,5 +424,56 @@ footer p { margin: 0 0 8px; }
 </div>
 </footer>
 
+<script>
+(function () {
+  var form = document.getElementById('formulario');
+  var situacao = form.querySelector('.situacao');
+  var botao = form.querySelector('button[type="submit"]');
+  function mostrar(texto, tipo) { situacao.textContent = texto; situacao.className = 'situacao' + (tipo ? ' ' + tipo : ''); }
+  var confirmacao = document.getElementById('confirmacao');
+  function primeiroNome(nome) { return (nome || '').trim().split(/\s+/)[0]; }
+  function confirmar(nome, email) {
+    var titulo = document.getElementById('confirmacao-titulo');
+    var nomeCurto = primeiroNome(nome);
+    titulo.textContent = nomeCurto ? 'Recebemos sua mensagem, ' + nomeCurto + '.' : 'Recebemos sua mensagem.';
+    var destino = document.getElementById('confirmacao-email');
+    destino.textContent = '';
+    if (email) {
+      destino.append(' no e-mail ');
+      var forte = document.createElement('strong');
+      forte.textContent = email;
+      destino.append(forte);
+    }
+    form.reset();
+    mostrar('');
+    form.hidden = true;
+    confirmacao.hidden = false;
+    confirmacao.focus();
+  }
+  document.getElementById('outra-mensagem').addEventListener('click', function () {
+    confirmacao.hidden = true;
+    form.hidden = false;
+    document.getElementById('f-nome').focus();
+  });
+  form.addEventListener('submit', function (evento) {
+    evento.preventDefault();
+    if (form.botcheck.checked) { return; }
+    botao.disabled = true;
+    mostrar('Enviando...');
+    var dados = Object.fromEntries(new FormData(form));
+    delete dados.botcheck;
+    fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(dados) })
+      .then(function (resposta) { return resposta.json(); })
+      .then(function (json) {
+        if (!json.success) { throw new Error(json.message); }
+        confirmar(dados.nome, dados.email);
+      })
+      .catch(function () {
+        mostrar('Não foi possível enviar agora. Escreva para contato@beesmart.app.', 'erro');
+      })
+      .finally(function () { botao.disabled = false; });
+  });
+})();
+</script>
 </body>
 </html>
