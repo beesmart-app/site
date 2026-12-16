@@ -17,10 +17,10 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Nunito:wght@400;700&amp;display=swap">
-<script src="formulario.js?v=7cec1694" defer></script>
+<script src="formulario.js?v=3e7d08b3" defer></script>
 <script src="flutuante.js?v=ae3072a6" defer></script>
 <script src="conversa.js?v=f1ce3f97" defer></script>
-<link rel="stylesheet" href="estilo.css?v=2441d917">
+<link rel="stylesheet" href="estilo.css?v=9be902a6">
 <link rel="stylesheet" href="../consentimento.css?v=7ee6b18d">
 <script src="../consentimento.js?v=63d27cdf" data-politica="privacidade.html" defer></script>
 </head>
@@ -106,8 +106,12 @@
 <div class="largo envio"><button class="botao" type="submit">Quero ser uma das primeiras</button><p class="situacao" role="status" aria-live="polite"></p></div>
 </form>
 <form class="carrossel" id="passo2" hidden>
-<h3 id="passo2-titulo" tabindex="-1">Só mais alguns toques pra gente te conhecer</h3>
-<p class="chamada">Seu contato já chegou. As respostas ajudam a preparar a nossa conversa.</p>
+<div class="intro" id="passo2-intro">
+<h3 id="passo2-titulo" tabindex="-1">Recebemos seu contato!</h3>
+<p>Agora, 8 perguntas rápidas, só de tocar, pra gente preparar a nossa conversa. Leva menos de um minuto.</p>
+<div class="intro-acoes"><button type="button" class="botao" id="comecar">Começar</button><button type="button" class="link-botao" id="agora-nao">Agora não, finalizar</button></div>
+</div>
+<div class="etapas" id="passo2-etapas" hidden>
 <div class="paineis"><div class="painel"><p class="so-leitor" tabindex="-1">Pergunta 1 de 9</p><fieldset class="pergunta"><legend>Onde você atende?</legend><div class="opcoes"><label><input type="radio" name="onde_atende" value="Esmalteria ou salão"> Esmalteria ou salão</label><label><input type="radio" name="onde_atende" value="Em casa"> Em casa</label><label><input type="radio" name="onde_atende" value="A domicílio"> A domicílio</label></div></fieldset></div><div class="painel" hidden><p class="so-leitor" tabindex="-1">Pergunta 2 de 9</p><fieldset class="pergunta"><legend>Você trabalha sozinha?</legend><div class="opcoes"><label><input type="radio" name="equipe" value="Sozinha"> Sozinha</label><label><input type="radio" name="equipe" value="Com mais 1 ou 2"> Com mais 1 ou 2</label><label><input type="radio" name="equipe" value="Com 3 ou mais"> Com 3 ou mais</label></div></fieldset></div><div class="painel" hidden><p class="so-leitor" tabindex="-1">Pergunta 3 de 9</p><fieldset class="pergunta"><legend>Quantas clientes por semana?</legend><div class="opcoes"><label><input type="radio" name="clientes_semana" value="Até 15"> Até 15</label><label><input type="radio" name="clientes_semana" value="15 a 30"> 15 a 30</label><label><input type="radio" name="clientes_semana" value="30 a 50"> 30 a 50</label><label><input type="radio" name="clientes_semana" value="Mais de 50"> Mais de 50</label></div></fieldset></div><div class="painel" hidden><p class="so-leitor" tabindex="-1">Pergunta 4 de 9</p><fieldset class="pergunta"><legend>Como você marca os horários hoje?</legend><div class="opcoes"><label><input type="radio" name="como_agenda" value="Pelo WhatsApp, na mão"> Pelo WhatsApp, na mão</label><label><input type="radio" name="como_agenda" value="Caderno ou agenda de papel"> Caderno ou agenda de papel</label><label><input type="radio" name="como_agenda" value="Aplicativo de agenda"> Aplicativo de agenda</label><label><input type="radio" name="como_agenda" value="Outro jeito"> Outro jeito</label></div></fieldset></div><div class="painel" hidden><p class="so-leitor" tabindex="-1">Pergunta 5 de 9</p><fieldset class="pergunta"><legend>Quantas faltaram sem avisar no último mês?</legend><div class="opcoes"><label><input type="radio" name="faltas_mes" value="Nenhuma"> Nenhuma</label><label><input type="radio" name="faltas_mes" value="1 a 2"> 1 a 2</label><label><input type="radio" name="faltas_mes" value="3 a 5"> 3 a 5</label><label><input type="radio" name="faltas_mes" value="Mais de 5"> Mais de 5</label></div></fieldset></div><div class="painel" hidden><p class="so-leitor" tabindex="-1">Pergunta 6 de 9</p><fieldset class="pergunta"><legend>Você cobra sinal?</legend><div class="opcoes"><label><input type="radio" name="cobra_sinal" value="Sempre"> Sempre</label><label><input type="radio" name="cobra_sinal" value="Às vezes"> Às vezes</label><label><input type="radio" name="cobra_sinal" value="Não"> Não</label></div></fieldset></div><div class="painel" hidden><p class="so-leitor" tabindex="-1">Pergunta 7 de 9</p><fieldset class="pergunta"><legend>O que mais te toma tempo? <span>(pode marcar mais de uma)</span></legend><div class="opcoes"><label><input type="checkbox" name="toma_tempo" value="Responder &quot;tem horário?&quot;"> Responder &quot;tem horário?&quot;</label><label><input type="checkbox" name="toma_tempo" value="Confirmar"> Confirmar</label><label><input type="checkbox" name="toma_tempo" value="Remarcar"> Remarcar</label><label><input type="checkbox" name="toma_tempo" value="Cobrar sinal"> Cobrar sinal</label></div></fieldset></div><div class="painel" hidden><p class="so-leitor" tabindex="-1">Pergunta 8 de 9</p><fieldset class="pergunta"><legend>Qual WhatsApp você usa?</legend><div class="opcoes"><label><input type="radio" name="whatsapp_tipo" value="WhatsApp Business"> WhatsApp Business</label><label><input type="radio" name="whatsapp_tipo" value="O comum"> O comum</label><label><input type="radio" name="whatsapp_tipo" value="Não sei"> Não sei</label></div></fieldset></div><div class="painel" hidden><p class="so-leitor" tabindex="-1">Pergunta 9 de 9</p><div class="campo"><label for="f-observacao">Quer contar mais alguma coisa? <span>(opcional)</span></label><textarea id="f-observacao" name="observacao" rows="4" maxlength="1500"></textarea></div></div></div>
 <div class="navegacao">
 <button type="button" class="botao vazado" id="voltar">Voltar</button>
@@ -116,6 +120,7 @@
 </div>
 <p class="situacao" role="status" aria-live="polite"></p>
 <button type="button" class="link-botao" id="pular">Pular e finalizar</button>
+</div>
 </form>
 <div class="confirmacao" id="pronto" tabindex="-1" aria-labelledby="pronto-titulo" hidden>
 <p class="selo" aria-hidden="true">✓</p>

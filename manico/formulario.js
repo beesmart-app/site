@@ -22,6 +22,17 @@
     situacao.className = 'situacao' + (tipo ? ' ' + tipo : '');
   }
 
+  function emEnvio(botao, ativo) {
+    if (ativo) {
+      botao.dataset.texto = botao.textContent;
+      botao.textContent = 'Enviando…';
+    } else if (botao.dataset.texto) {
+      botao.textContent = botao.dataset.texto;
+    }
+    botao.classList.toggle('enviando', ativo);
+    botao.disabled = ativo;
+  }
+
   function enviar(dados) {
     return fetch(ENDERECO, {
       method: 'POST',
@@ -82,15 +93,15 @@
     delete dados.botcheck;
     dados.subject = assunto(dados.nome, dados.whatsapp);
     dados.etapa = 'contato';
-    botao.disabled = true;
-    avisar(passo1, 'Enviando...');
+    emEnvio(botao, true);
+    avisar(passo1, 'Enviando…', 'so-leitor');
     enviar(dados)
       .then(function () {
         contato = { nome: dados.nome, whatsapp: dados.whatsapp };
         if (window.medir) { window.medir('generate_lead', { formulario: 'manico' }); }
         avisar(passo1, '');
         passo1.hidden = true;
-        document.querySelectorAll('#testar > .chamada').forEach(function (el) { el.hidden = true; });
+        document.querySelectorAll('#testar > .chamada, #testar > h2').forEach(function (el) { el.hidden = true; });
         passo2.hidden = false;
         mostrarPainel(0);
         document.getElementById('passo2-titulo').focus();
@@ -98,7 +109,7 @@
       .catch(function () {
         avisar(passo1, 'Não foi possível enviar agora. Chame a gente no Instagram @beesmart.app.', 'erro');
       })
-      .finally(function () { botao.disabled = false; });
+      .finally(function () { emEnvio(botao, false); });
   });
 
   voltar.addEventListener('click', function () {
@@ -115,9 +126,9 @@
     dados.from_name = 'Site Manicô';
     dados.nome = contato.nome;
     dados.whatsapp = contato.whatsapp;
-    avancar.disabled = true;
+    emEnvio(avancar, true);
     pular.disabled = true;
-    avisar(passo2, 'Enviando...');
+    avisar(passo2, 'Enviando…', 'so-leitor');
     enviar(dados)
       .then(function () {
         if (window.medir) { window.medir('respostas_enviadas', { quantidade: quantidade }); }
@@ -126,7 +137,7 @@
       .catch(function () {
         avisar(passo2, 'Não foi possível enviar as respostas agora. Seu contato já chegou; a gente te chama no WhatsApp.', 'erro');
       })
-      .finally(function () { avancar.disabled = false; pular.disabled = false; });
+      .finally(function () { emEnvio(avancar, false); pular.disabled = false; });
   }
 
   avancar.addEventListener('click', function () {
@@ -138,6 +149,13 @@
   });
 
   pular.addEventListener('click', finalizar);
+
+  document.getElementById('comecar').addEventListener('click', function () {
+    document.getElementById('passo2-intro').hidden = true;
+    document.getElementById('passo2-etapas').hidden = false;
+    mostrarPainel(0, true);
+  });
+  document.getElementById('agora-nao').addEventListener('click', concluir);
 
   var AVANCO_AUTOMATICO_MS = 350;
   passo2.addEventListener('click', function (evento) {
