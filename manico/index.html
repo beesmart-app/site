@@ -17,8 +17,9 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Nunito:wght@400;700&amp;display=swap">
+<script src="formulario.js?v=98f36c12" defer></script>
 <script src="conversa.js?v=e798cf2d" defer></script>
-<link rel="stylesheet" href="estilo.css?v=4180411d">
+<link rel="stylesheet" href="estilo.css?v=d95623e1">
 </head>
 <body>
 <a class="topo" href="./">
@@ -64,8 +65,8 @@
 
 <section class="interesse" id="testar" aria-labelledby="t-testar">
 <h2 id="t-testar">Quero testar primeiro</h2>
-<p>A Manicô está em testes com manicures convidadas. Deixe seu contato e a gente te chama no WhatsApp quando abrir uma vaga.</p>
-<form class="formulario" id="formulario" action="https://api.web3forms.com/submit" method="POST">
+<p class="chamada">A Manicô está em testes com manicures convidadas. Deixe seu contato e a gente te chama no WhatsApp quando abrir uma vaga.</p>
+<form class="formulario" id="passo1" action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="access_key" value="9ed08e55-96a8-46cd-af03-5f205acd1640">
 <input type="hidden" name="subject" value="Manicô: nova interessada">
 <input type="hidden" name="from_name" value="Site Manicô">
@@ -74,23 +75,26 @@
 <div class="campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="(11) 91234-5678"></div>
 <div class="campo"><label for="f-espaco">Nome do espaço <span>(opcional)</span></label><input id="f-espaco" name="espaco" type="text" autocomplete="organization" maxlength="120"></div>
 <div class="campo"><label for="f-cidade">Cidade</label><input id="f-cidade" name="cidade" type="text" autocomplete="address-level2" required maxlength="80"></div>
-<fieldset class="campo largo"><legend>Como você marca os horários hoje?</legend>
-<div class="opcoes">
-<label><input type="radio" name="como_agenda" value="Pelo WhatsApp, na mão" required> Pelo WhatsApp, na mão</label>
-<label><input type="radio" name="como_agenda" value="Caderno ou agenda de papel"> Caderno ou agenda de papel</label>
-<label><input type="radio" name="como_agenda" value="Aplicativo de agenda"> Aplicativo de agenda</label>
-<label><input type="radio" name="como_agenda" value="Outro jeito"> Outro jeito</label>
-</div>
-</fieldset>
 <p class="consentimento largo">Usamos estes dados só para falar com você sobre a Manicô, conforme a <a href="privacidade.html#interesse">política de privacidade</a>.</p>
 <div class="largo envio"><button class="botao" type="submit">Quero testar</button><p class="situacao" role="status" aria-live="polite"></p></div>
 </form>
-<div class="confirmacao" id="confirmacao" tabindex="-1" aria-labelledby="confirmacao-titulo" hidden>
+<form class="carrossel" id="passo2" hidden>
+<h3 id="passo2-titulo" tabindex="-1">Só mais alguns toques pra gente te conhecer</h3>
+<p class="chamada">Seu contato já chegou. As respostas ajudam a preparar a nossa conversa.</p>
+<div class="painel"><fieldset class="pergunta"><legend>Onde você atende?</legend><div class="opcoes"><label><input type="radio" name="onde_atende" value="Esmalteria ou salão"> Esmalteria ou salão</label><label><input type="radio" name="onde_atende" value="Em casa"> Em casa</label><label><input type="radio" name="onde_atende" value="A domicílio"> A domicílio</label></div></fieldset><fieldset class="pergunta"><legend>Você trabalha sozinha?</legend><div class="opcoes"><label><input type="radio" name="equipe" value="Sozinha"> Sozinha</label><label><input type="radio" name="equipe" value="Com mais 1 ou 2"> Com mais 1 ou 2</label><label><input type="radio" name="equipe" value="Com 3 ou mais"> Com 3 ou mais</label></div></fieldset></div><div class="painel" hidden><fieldset class="pergunta"><legend>Quantas clientes por semana?</legend><div class="opcoes"><label><input type="radio" name="clientes_semana" value="Até 15"> Até 15</label><label><input type="radio" name="clientes_semana" value="15 a 30"> 15 a 30</label><label><input type="radio" name="clientes_semana" value="30 a 50"> 30 a 50</label><label><input type="radio" name="clientes_semana" value="Mais de 50"> Mais de 50</label></div></fieldset><fieldset class="pergunta"><legend>Como você marca os horários hoje?</legend><div class="opcoes"><label><input type="radio" name="como_agenda" value="Pelo WhatsApp, na mão"> Pelo WhatsApp, na mão</label><label><input type="radio" name="como_agenda" value="Caderno ou agenda de papel"> Caderno ou agenda de papel</label><label><input type="radio" name="como_agenda" value="Aplicativo de agenda"> Aplicativo de agenda</label><label><input type="radio" name="como_agenda" value="Outro jeito"> Outro jeito</label></div></fieldset></div><div class="painel" hidden><fieldset class="pergunta"><legend>Quantas faltaram sem avisar no último mês?</legend><div class="opcoes"><label><input type="radio" name="faltas_mes" value="Nenhuma"> Nenhuma</label><label><input type="radio" name="faltas_mes" value="1 a 2"> 1 a 2</label><label><input type="radio" name="faltas_mes" value="3 a 5"> 3 a 5</label><label><input type="radio" name="faltas_mes" value="Mais de 5"> Mais de 5</label></div></fieldset><fieldset class="pergunta"><legend>Você cobra sinal?</legend><div class="opcoes"><label><input type="radio" name="cobra_sinal" value="Sempre"> Sempre</label><label><input type="radio" name="cobra_sinal" value="Às vezes"> Às vezes</label><label><input type="radio" name="cobra_sinal" value="Não"> Não</label></div></fieldset></div><div class="painel" hidden><fieldset class="pergunta"><legend>O que mais te toma tempo? <span>(pode marcar mais de uma)</span></legend><div class="opcoes"><label><input type="checkbox" name="toma_tempo" value="Responder &quot;tem horário?&quot;"> Responder &quot;tem horário?&quot;</label><label><input type="checkbox" name="toma_tempo" value="Confirmar"> Confirmar</label><label><input type="checkbox" name="toma_tempo" value="Remarcar"> Remarcar</label><label><input type="checkbox" name="toma_tempo" value="Cobrar sinal"> Cobrar sinal</label></div></fieldset><fieldset class="pergunta"><legend>Qual WhatsApp você usa?</legend><div class="opcoes"><label><input type="radio" name="whatsapp_tipo" value="WhatsApp Business"> WhatsApp Business</label><label><input type="radio" name="whatsapp_tipo" value="O comum"> O comum</label><label><input type="radio" name="whatsapp_tipo" value="Não sei"> Não sei</label></div></fieldset></div><div class="painel" hidden><div class="campo"><label for="f-observacao">Quer contar mais alguma coisa? <span>(opcional)</span></label><textarea id="f-observacao" name="observacao" rows="4" maxlength="1500"></textarea></div></div>
+<div class="navegacao">
+<button type="button" class="botao vazado" id="voltar">Voltar</button>
+<div class="pontos" aria-label="Posição nas perguntas"><span aria-current="step"></span><span></span><span></span><span></span><span></span></div>
+<button type="button" class="botao" id="avancar">Avançar</button>
+</div>
+<p class="situacao" role="status" aria-live="polite"></p>
+<button type="button" class="link-botao" id="pular">Pular e finalizar</button>
+</form>
+<div class="confirmacao" id="pronto" tabindex="-1" aria-labelledby="pronto-titulo" hidden>
 <p class="selo" aria-hidden="true">✓</p>
-<h3 id="confirmacao-titulo">Pronto, você está na lista.</h3>
-<p>Vamos te chamar no WhatsApp <strong id="confirmacao-whatsapp"></strong> quando abrir uma vaga para testar a Manicô.</p>
+<h3 id="pronto-titulo">Pronto, você está na lista.</h3>
+<p>Vamos te chamar no WhatsApp <strong id="pronto-whatsapp"></strong> quando abrir uma vaga para testar a Manicô.</p>
 <p>Enquanto isso, acompanhe a <a href="https://www.instagram.com/beesmart.app/">@beesmart.app</a> no Instagram.</p>
-<button type="button" class="link-botao" id="outra-mensagem">Cadastrar outra pessoa</button>
 </div>
 <p class="alternativa">Prefere conversar? Chame a gente no <a href="https://ig.me/m/beesmart.app">Instagram @beesmart.app</a>.</p>
 </section>
@@ -107,47 +111,5 @@
 <p>Manicô é um produto da <a href="../">BeeSmart</a> · BEESMART SOFTWARE E CONSULTORIA LTDA · CNPJ 53.387.672/0001-68 · Av. Paulista, 1471, Conj. 1110, Bela Vista, São Paulo/SP, CEP 01311-927</p>
 </div>
 </footer>
-<script>
-(function () {
-  var form = document.getElementById('formulario');
-  var situacao = form.querySelector('.situacao');
-  var botao = form.querySelector('button[type="submit"]');
-  var confirmacao = document.getElementById('confirmacao');
-  function mostrar(texto, tipo) { situacao.textContent = texto; situacao.className = 'situacao' + (tipo ? ' ' + tipo : ''); }
-  function confirmar(nome, whatsapp) {
-    var primeiro = (nome || '').trim().split(/\s+/)[0];
-    document.getElementById('confirmacao-titulo').textContent = primeiro ? 'Pronto, ' + primeiro + ', você está na lista.' : 'Pronto, você está na lista.';
-    document.getElementById('confirmacao-whatsapp').textContent = whatsapp;
-    form.reset();
-    mostrar('');
-    form.hidden = true;
-    confirmacao.hidden = false;
-    confirmacao.focus();
-  }
-  document.getElementById('outra-mensagem').addEventListener('click', function () {
-    confirmacao.hidden = true;
-    form.hidden = false;
-    document.getElementById('f-nome').focus();
-  });
-  form.addEventListener('submit', function (evento) {
-    evento.preventDefault();
-    if (form.botcheck.checked) { return; }
-    botao.disabled = true;
-    mostrar('Enviando...');
-    var dados = Object.fromEntries(new FormData(form));
-    delete dados.botcheck;
-    fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(dados) })
-      .then(function (resposta) { return resposta.json(); })
-      .then(function (json) {
-        if (!json.success) { throw new Error(json.message); }
-        confirmar(dados.nome, dados.whatsapp);
-      })
-      .catch(function () {
-        mostrar('Não foi possível enviar agora. Chame a gente no Instagram @beesmart.app.', 'erro');
-      })
-      .finally(function () { botao.disabled = false; });
-  });
-})();
-</script>
 </body>
 </html>

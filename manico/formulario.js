@@ -1,0 +1,124 @@
+(function () {
+  var passo1 = document.getElementById('passo1');
+  var passo2 = document.getElementById('passo2');
+  var pronto = document.getElementById('pronto');
+  if (!passo1 || !passo2 || !pronto) { return; }
+
+  var ENDERECO = passo1.action;
+  var CHAVE = passo1.access_key.value;
+  var paineis = Array.from(passo2.querySelectorAll('.painel'));
+  var pontos = Array.from(passo2.querySelectorAll('.pontos span'));
+  var voltar = document.getElementById('voltar');
+  var avancar = document.getElementById('avancar');
+  var pular = document.getElementById('pular');
+  var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var contato = null;
+  var atual = 0;
+
+  function avisar(form, texto, tipo) {
+    var situacao = form.querySelector('.situacao');
+    situacao.textContent = texto;
+    situacao.className = 'situacao' + (tipo ? ' ' + tipo : '');
+  }
+
+  function enviar(dados) {
+    return fetch(ENDERECO, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(dados)
+    })
+      .then(function (resposta) { return resposta.json(); })
+      .then(function (json) { if (!json.success) { throw new Error(json.message); } });
+  }
+
+  function primeiroNome(nome) { return (nome || '').trim().split(/\s+/)[0]; }
+
+  function mostrarPainel(indice) {
+    var anterior = atual;
+    atual = indice;
+    paineis.forEach(function (painel, i) {
+      painel.hidden = i !== indice;
+      painel.classList.remove('entra-direita', 'entra-esquerda');
+    });
+    if (!reduzido && indice !== anterior) {
+      paineis[indice].classList.add(indice > anterior ? 'entra-direita' : 'entra-esquerda');
+    }
+    pontos.forEach(function (ponto, i) {
+      if (i === indice) { ponto.setAttribute('aria-current', 'step'); } else { ponto.removeAttribute('aria-current'); }
+    });
+    voltar.hidden = indice === 0;
+    avancar.textContent = indice === paineis.length - 1 ? 'Enviar' : 'Avançar';
+  }
+
+  function concluir() {
+    var nome = primeiroNome(contato.nome);
+    document.getElementById('pronto-titulo').textContent = nome ? 'Pronto, ' + nome + ', você está na lista.' : 'Pronto, você está na lista.';
+    document.getElementById('pronto-whatsapp').textContent = contato.whatsapp;
+    passo2.hidden = true;
+    pronto.hidden = false;
+    pronto.focus();
+  }
+
+  function respostas() {
+    var dados = {};
+    new FormData(passo2).forEach(function (valor, campo) {
+      valor = String(valor).trim();
+      if (!valor) { return; }
+      dados[campo] = dados[campo] ? dados[campo] + ', ' + valor : valor;
+    });
+    return dados;
+  }
+
+  passo1.addEventListener('submit', function (evento) {
+    evento.preventDefault();
+    if (passo1.botcheck.checked) { return; }
+    var botao = passo1.querySelector('button[type="submit"]');
+    var dados = Object.fromEntries(new FormData(passo1));
+    delete dados.botcheck;
+    botao.disabled = true;
+    avisar(passo1, 'Enviando...');
+    enviar(dados)
+      .then(function () {
+        contato = { nome: dados.nome, whatsapp: dados.whatsapp };
+        avisar(passo1, '');
+        passo1.hidden = true;
+        var abertura = document.querySelector('#testar > .chamada');
+        if (abertura) { abertura.hidden = true; }
+        passo2.hidden = false;
+        mostrarPainel(0);
+        document.getElementById('passo2-titulo').focus();
+      })
+      .catch(function () {
+        avisar(passo1, 'Não foi possível enviar agora. Chame a gente no Instagram @beesmart.app.', 'erro');
+      })
+      .finally(function () { botao.disabled = false; });
+  });
+
+  voltar.addEventListener('click', function () {
+    if (atual > 0) { mostrarPainel(atual - 1); }
+  });
+
+  avancar.addEventListener('click', function () {
+    if (atual < paineis.length - 1) {
+      mostrarPainel(atual + 1);
+      return;
+    }
+    var dados = respostas();
+    if (!Object.keys(dados).length) { concluir(); return; }
+    dados.access_key = CHAVE;
+    dados.subject = 'Manicô: respostas de ' + contato.nome;
+    dados.from_name = 'Site Manicô';
+    dados.nome = contato.nome;
+    dados.whatsapp = contato.whatsapp;
+    avancar.disabled = true;
+    avisar(passo2, 'Enviando...');
+    enviar(dados)
+      .then(concluir)
+      .catch(function () {
+        avisar(passo2, 'Não foi possível enviar as respostas agora. Seu contato já chegou; a gente te chama no WhatsApp.', 'erro');
+      })
+      .finally(function () { avancar.disabled = false; });
+  });
+
+  pular.addEventListener('click', concluir);
+})();
