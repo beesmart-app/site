@@ -5,6 +5,7 @@
   if (!passo1 || !passo2 || !pronto) { return; }
 
   var ENDERECO = passo1.action;
+  var FILA = passo1.dataset.fila || '';
   var TEMPO_LIMITE_MS = 15000;
   var CHAVE = passo1.access_key.value;
   var paineis = Array.from(passo2.querySelectorAll('.painel'));
@@ -74,8 +75,8 @@
     botao.disabled = ativo;
   }
 
-  function enviar(dados) {
-    return fetch(ENDERECO, {
+  function enviarPara(endereco, dados) {
+    return fetch(endereco, {
       method: 'POST',
       signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(TEMPO_LIMITE_MS) : undefined,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -83,6 +84,24 @@
     })
       .then(function (resposta) { return resposta.json(); })
       .then(function (json) { if (!json.success) { throw new Error(json.message); } });
+  }
+
+  function paraAFila(dados) {
+    var copia = Object.assign({}, dados);
+    delete copia.access_key;
+    delete copia.subject;
+    delete copia.from_name;
+    return copia;
+  }
+
+  function enviar(dados) {
+    var envios = [enviarPara(ENDERECO, dados)];
+    if (FILA) { envios.push(enviarPara(FILA, paraAFila(dados))); }
+    return Promise.all(envios.map(function (envio) {
+      return envio.then(function () { return true; }, function () { return false; });
+    })).then(function (chegou) {
+      if (chegou.indexOf(true) < 0) { throw new Error('envio'); }
+    });
   }
 
   function assunto(nome, whatsapp) { return 'Manicô: ' + nome.trim() + ' · ' + whatsapp.trim(); }
