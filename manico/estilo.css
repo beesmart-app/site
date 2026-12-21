@@ -401,3 +401,11 @@ main > section > h2 { font-size: clamp(24px, 3.6vw, 30px); }
 .heroi-lado .acoes .botao { font-size: 17px; }
 #dor .dores li, .coluna li, .passos p, .cartao p, #duvidas details p { font-size: 15.5px; }
 @media (max-width: 600px) { .heroi .destaque { font-size: 17px; } }
+
+/* demonstração pelo WhatsApp: botão secundário, abaixo da chamada principal */
+.nota-conversar { margin: 0; font-size: 14px; line-height: 1.4; color: var(--texto-suave); }
+.heroi-lado .nota-conversar { width: min(100%, 300px); text-align: center; margin-top: -4px; }
+.ver-antes { margin: 28px 0 0; padding-top: 20px; border-top: 1px solid var(--linha); display: grid; gap: 10px; justify-items: start; }
+.ver-antes-titulo { margin: 0; font-weight: 700; color: var(--texto); }
+.ver-antes .botao { justify-content: center; text-align: center; }
+@media (max-width: 420px) { .ver-antes .acoes, .ver-antes .botao { width: 100%; } }

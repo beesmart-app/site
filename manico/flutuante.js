@@ -1,4 +1,10 @@
 (function () {
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-conversar]'), function (link) {
+    link.addEventListener('click', function () {
+      if (window.medir) { window.medir('cta_clique', { local: 'whatsapp-' + link.getAttribute('data-conversar') }); }
+    });
+  });
+
   var barra = document.getElementById('barra-acao');
   var botao = document.getElementById('flutuante');
   var chamadaTopo = document.querySelector('#topo-manico a.botao');
