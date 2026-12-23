@@ -4,6 +4,7 @@ Site institucional da BeeSmart, publicado pelo GitHub Pages em https://beesmart.
 
 - `/`: página da BeeSmart.
 - `/manico/`: Manicô (página, política de privacidade e termos de uso).
+- `/lancheiros/`: Lancheiros (página de apresentação para captar lancheiros; o formulário envia para `https://lancheiros.com.br/api/interesse`, e os interessados aparecem no operador do Lancheiros).
 - `img/beesmart-banner.jpg`: banner do Facebook, usado como imagem de compartilhamento.
 - `img/lucas-v-rocha.jpg`: foto do fundador com fundo neutro.
 - `privacidade.html`: política de privacidade da BeeSmart (site, contatos e projetos de clientes).

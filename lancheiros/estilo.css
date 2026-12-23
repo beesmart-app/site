@@ -1,0 +1,90 @@
+/* Lancheiros em beesmart.app: mesma identidade do app (inox, chapa, mostarda, ketchup, comanda térmica, Archivo largo). */
+:root {
+  --inox: #E4E8EA; --inox-escuro: #CBD2D6; --chapa: #1F2B30; --chapa-suave: #4A5A61;
+  --mostarda: #F2B705; --mostarda-escura: #C99600; --ketchup: #D7263D; --papel: #FFFFFF;
+  --fonte: 'Archivo', system-ui, sans-serif; --impressora: 'Courier New', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--inox); color: var(--chapa); font-family: var(--fonte); font-size: 1.05rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: var(--chapa); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--mostarda); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; } }
+
+.cabecalho { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; max-width: 1120px; margin: 0 auto; }
+.marca { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-stretch: 125%; font-weight: 850; font-size: 1.35rem; }
+.de-quem { margin: 0; color: var(--chapa-suave); font-size: .95rem; }
+
+h1, h2, h3 { margin: 0; }
+h1 { font-stretch: 125%; font-weight: 880; font-size: clamp(2.3rem, 5.6vw, 4.1rem); line-height: 1.0; letter-spacing: -.015em; max-width: 16ch; }
+h2 { font-stretch: 122%; font-weight: 850; font-size: clamp(1.6rem, 3.6vw, 2.3rem); line-height: 1.05; margin-bottom: 1.25rem; }
+h3 { font-stretch: 110%; font-weight: 750; font-size: 1.12rem; margin-bottom: .35rem; }
+
+.abertura { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; display: grid; gap: 2.5rem; align-items: center; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .abertura { grid-template-columns: 1.25fr .85fr; padding-top: 3rem; } }
+.chamada { font-size: 1.18rem; max-width: 52ch; margin: 1.25rem 0 1.5rem; }
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 1rem; }
+.garantias { color: var(--chapa-suave); margin: 0; max-width: 52ch; }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: .85rem 1.3rem; border: 0; border-radius: 6px; font: inherit; font-weight: 750; font-stretch: 110%; text-decoration: none; color: var(--chapa); background: var(--mostarda); box-shadow: inset 0 -3px 0 var(--mostarda-escura); cursor: pointer; }
+.botao:active { transform: translateY(1px); }
+.botao:disabled { opacity: .55; cursor: progress; }
+.botao.vazado { background: transparent; box-shadow: inset 0 0 0 2px var(--chapa); }
+
+/* A comanda térmica, igual à do app */
+.comanda { background: var(--papel); padding: 1.3rem 1.2rem 1.4rem; max-width: 340px; margin: 0 auto; box-shadow: 0 1px 0 rgba(31,43,48,.08), 0 18px 30px -16px rgba(31,43,48,.45);
+  -webkit-mask: radial-gradient(circle at 50% 0, transparent 4.5px, #000 5px) 0 0 / 9px 51% repeat-x, radial-gradient(circle at 50% 100%, transparent 4.5px, #000 5px) 0 100% / 9px 51% repeat-x;
+          mask: radial-gradient(circle at 50% 0, transparent 4.5px, #000 5px) 0 0 / 9px 51% repeat-x, radial-gradient(circle at 50% 100%, transparent 4.5px, #000 5px) 0 100% / 9px 51% repeat-x;
+  font-family: var(--impressora); transform: rotate(1.5deg); }
+.comanda.chegando { animation: chegou .7s cubic-bezier(.2,.8,.3,1.2) .2s both; }
+@keyframes chegou { from { transform: translateY(-40px) rotate(-4deg); opacity: 0; } to { transform: rotate(1.5deg); opacity: 1; } }
+.comanda-topo { display: flex; justify-content: space-between; align-items: baseline; }
+.numero { font-family: var(--fonte); font-stretch: 125%; font-weight: 900; font-size: 2.6rem; line-height: 1; }
+.hora, .modo { font-weight: 700; }
+.modo, .cliente { margin: .2rem 0; }
+.comanda hr { border: 0; border-top: 2px dashed var(--inox-escuro); margin: .7rem 0; }
+.comanda ul { list-style: none; margin: 0; padding: 0; }
+.comanda li { margin-bottom: .45rem; }
+.comanda li strong { font-size: 1.1rem; display: block; }
+.comanda li span { display: block; padding-left: 1.2rem; }
+.comanda .obs { color: var(--ketchup); font-weight: 700; }
+.total { display: flex; justify-content: space-between; margin: 0; }
+.botao-falso { margin: .9rem 0 0; text-align: center; font-family: var(--fonte); font-weight: 750; background: var(--mostarda); border-radius: 6px; padding: .7rem; box-shadow: inset 0 -3px 0 var(--mostarda-escura); }
+
+.secao { max-width: 1120px; margin: 0 auto; padding: 3rem 1.25rem; border-top: 1px solid var(--inox-escuro); }
+.passos { list-style: none; counter-reset: passo; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.passos li { counter-increment: passo; background: var(--papel); border-radius: 10px; padding: 1.25rem; position: relative; }
+.passos li::before { content: counter(passo); display: block; font-stretch: 125%; font-weight: 900; font-size: 2rem; color: var(--mostarda-escura); line-height: 1; margin-bottom: .5rem; }
+.passos b { display: block; margin-bottom: .25rem; }
+
+.recursos { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.recursos article { border-left: 4px solid var(--mostarda); padding-left: 1rem; }
+.recursos p { margin: 0; color: var(--chapa-suave); max-width: 40ch; }
+
+.placa { background: var(--chapa); color: var(--papel); border-radius: 10px; padding: 1.5rem 1.5rem .75rem; max-width: 620px; }
+.placa p { display: flex; align-items: baseline; gap: .75rem; margin: 0 0 1rem; font-size: 1.15rem; }
+.placa i { flex: 1; border-bottom: 2px dotted #5d6d74; transform: translateY(-5px); }
+.placa b { font-stretch: 122%; font-weight: 850; color: var(--mostarda); white-space: nowrap; }
+.nota { max-width: 60ch; color: var(--chapa-suave); margin: 1.25rem 0 0; }
+
+.formulario form { position: relative; background: var(--papel); border-radius: 10px; padding: 1.5rem; max-width: 620px; display: grid; gap: 1rem; }
+.formulario > p { max-width: 55ch; margin: -.5rem 0 1.25rem; }
+.formulario label > span, .formulario legend { display: block; font-weight: 650; margin-bottom: .35rem; }
+.formulario input:not([type=radio]) { width: 100%; min-height: 50px; padding: .75rem .85rem; border: 2px solid var(--inox-escuro); border-radius: 6px; font: inherit; background: var(--papel); }
+.formulario input:focus { border-color: var(--chapa); outline: none; }
+.formulario fieldset { border: 0; padding: 0; margin: 0; }
+.pilula { display: inline-flex; margin: 0 .4rem .4rem 0; }
+.pilula input { position: absolute; opacity: 0; }
+.pilula span { margin: 0 !important; border: 2px solid var(--inox-escuro); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; font-weight: 600 !important; }
+.pilula input:checked + span { background: var(--chapa); color: var(--papel); border-color: var(--chapa); }
+.pilula input:focus-visible + span { outline: 3px solid var(--mostarda); outline-offset: 2px; }
+.armadilha { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.aceite { font-size: .9rem; color: var(--chapa-suave); margin: 0; }
+.retorno { margin: 0; font-weight: 650; min-height: 1.5em; }
+
+footer { background: var(--chapa); color: #c9d2d6; padding: 2rem 1.25rem; margin-top: 2rem; }
+footer nav, footer p { max-width: 1120px; margin: 0 auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-bottom: .75rem; }
+footer nav a, footer nav .link-cookies { display: inline-flex; align-items: center; min-height: 44px; }
+footer a, .link-cookies { color: var(--papel); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+footer p { font-size: .88rem; }
